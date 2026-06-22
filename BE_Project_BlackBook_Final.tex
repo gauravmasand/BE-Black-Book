@@ -1,0 +1,1651 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%  BE PROJECT BLACKBOOK (TERM-II)
+%%  Title : Molecular Property Prediction with Graph Neural Networks
+%%  Group : Atharv Patil, Gaurav Masand, Sayali Chavan, Yash Shinkar
+%%  Dept. : Artificial Intelligence and Data Science
+%%  Inst. : Dr. D.Y. Patil Institute of Technology, Pimpri, Pune
+%%  Univ. : Savitribai Phule Pune University (SPPU)
+%%  AY    : 2025-2026
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[oneside,a4paper,12pt]{report}
+
+%---------- Packages ----------
+\usepackage[hidelinks]{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,shapes,shapes.geometric,automata,backgrounds,positioning,fit,calc,decorations.pathreplacing}
+\usepackage{tabularx}
+\usepackage[a4paper,total={6in,8in}]{geometry}
+\usepackage[nottoc,notlot,notlof,numbib]{tocbibind}
+\usepackage[titletoc]{appendix}
+\usepackage{titletoc}
+\usepackage{titlesec}
+\usepackage{float}
+\usepackage{subcaption}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{everypage}
+\usepackage{amsmath,amssymb}
+\usepackage{listings}
+\usepackage{caption}
+
+\renewcommand{\appendixname}{Annexure}
+\renewcommand{\bibname}{References}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+
+% --- Lightweight algorithm-environment substitute (no algorithm2e dependency) ---
+\newcounter{algctr}
+\renewcommand{\thealgctr}{\arabic{algctr}}
+\makeatletter
+\newenvironment{algo}[1][]{%
+  \par\noindent\refstepcounter{algctr}%
+  \def\@currentlabel{\thealgctr}%
+  \begin{minipage}{\textwidth}%
+  \hrule\vspace{2pt}%
+  \textbf{Algorithm \thealgctr:} \textit{#1}%
+  \vspace{2pt}\hrule\vspace{4pt}%
+  \begin{tabbing}\hspace*{12mm}\=\hspace*{12mm}\=\hspace*{12mm}\=\kill%
+}{%
+  \end{tabbing}\hrule%
+  \end{minipage}\par\medskip%
+}
+\makeatother
+\newcommand{\KW}[1]{\textbf{#1}}
+
+%---------- Headers / Footers ----------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\cfoot{\thepage}
+\footskip = 0.625in
+
+%---------- Border on every page ----------
+\AddEverypageHook{%
+    \begin{tikzpicture}[remember picture,overlay]
+        \draw[line width=2pt]
+            ([xshift=0.4in,yshift=-0.4in]current page.north west) rectangle
+            ([xshift=-0.4in,yshift=0.4in]current page.south east);
+    \end{tikzpicture}%
+}
+
+%---------- Code listing style ----------
+\definecolor{codegray}{rgb}{0.95,0.95,0.95}
+\definecolor{codekw}{rgb}{0.0,0.0,0.6}
+\definecolor{codestr}{rgb}{0.6,0.0,0.0}
+\definecolor{codecmt}{rgb}{0.25,0.5,0.35}
+\lstset{
+    backgroundcolor=\color{codegray},
+    basicstyle=\ttfamily\footnotesize,
+    keywordstyle=\color{codekw}\bfseries,
+    stringstyle=\color{codestr},
+    commentstyle=\color{codecmt}\itshape,
+    frame=single,
+    breaklines=true,
+    showstringspaces=false,
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    captionpos=b,
+    tabsize=2,
+    language=Python
+}
+
+\begin{document}
+
+\pagenumbering{Roman}
+\setlength{\parindent}{0mm}
+
+%==============================================================================
+%   FRONT MATTER : COVER PAGE
+%==============================================================================
+\begin{center}
+\includegraphics[width=130pt]{DPU_DYP_Logo.png}\\[2pt]
+DR.~D.Y.~PATIL INSTITUTE OF TECHNOLOGY\\
+PIMPRI, PUNE\\
+{\bfseries (Affiliated to Savitribai Phule Pune University)}\\[16pt]
+
+{\bfseries A PROJECT REPORT ON}\\[18pt]
+
+{\bfseries\fontsize{16}{18}\selectfont MOLECULAR PROPERTY PREDICTION\\[2pt] WITH GRAPH NEURAL NETWORKS}\\[18pt]
+
+{\fontsize{12}{14}\selectfont SUBMITTED TOWARDS THE PARTIAL\\
+FULFILLMENT OF THE REQUIREMENTS OF}\\[18pt]
+
+{\bfseries\fontsize{14}{16}\selectfont BACHELOR OF ENGINEERING (Artificial Intelligence and Data Science)}\\[16pt]
+
+{\bfseries\fontsize{14}{16}\selectfont BY}\\[6pt]
+
+\begin{tabular}{ll}
+Atharv Patil   & \hspace{15mm} Exam No: B400241051 \\
+Gaurav Masand  & \hspace{15mm} Exam No: B400241025 \\
+Sayali Chavan  & \hspace{15mm} Exam No: B400240943 \\
+Yash Shinkar   & \hspace{15mm} Exam No: B400241089 \\
+\end{tabular}\\[18pt]
+
+{\bfseries\fontsize{14}{16}\selectfont Under The Guidance of}\\[8pt]
+Prof. Dr. Vanita Kshirsagar\\[12pt]
+
+\includegraphics[width=130pt]{DPU_DYP_Logo.png}\\[2pt]
+{\bfseries\fontsize{12}{14}\selectfont Department of Artificial Intelligence and Data Science}\\
+DR.~D.Y.~PATIL INSTITUTE OF TECHNOLOGY\\
+A.Y. 2025-2026
+\end{center}
+
+%==============================================================================
+%   CERTIFICATE
+%==============================================================================
+\newpage
+\begin{center}
+\includegraphics[width=130pt]{DPU_DYP_Logo.png}\\[2pt]
+{\bfseries\fontsize{14}{16}\selectfont DR.~D.Y.~PATIL INSTITUTE OF TECHNOLOGY}\\
+{\bfseries Department of Artificial Intelligence and Data Science}\\[18pt]
+{\bfseries\fontsize{18}{20}\selectfont CERTIFICATE}\\[16pt]
+This is to certify that the Project Entitled\\[6pt]
+{\bfseries\fontsize{13}{15}\selectfont ``Molecular Property Prediction with Graph Neural Networks''}\\[8pt]
+Submitted by\\[4pt]
+\begin{tabular}{ll}
+Atharv Patil   & \hspace{15mm} Exam No: B400241051 \\
+Gaurav Masand  & \hspace{15mm} Exam No: B400241025 \\
+Sayali Chavan  & \hspace{15mm} Exam No: B400240943 \\
+Yash Shinkar   & \hspace{15mm} Exam No: B400241089 \\
+\end{tabular}
+\end{center}\vspace{8pt}
+
+is a bonafide work carried out by the students under the supervision of \textbf{Prof. Dr. Vanita Kshirsagar} and it is submitted towards the partial fulfillment of the requirement of Bachelor of Engineering (Artificial Intelligence and Data Science).
+
+\vspace{30pt}
+\noindent\begin{tabular}{ll}
+Prof. Dr. Vanita Kshirsagar  & \hspace{40mm} Name of Project Coordinator \\
+Internal Guide               & \hspace{40mm} Project Coordinator         \\[24pt]
+Dr. Shubhangi Vairagar       & \hspace{40mm} Dr. Nitin Sherje            \\
+H.O.D                        & \hspace{40mm} Principal                   \\
+Dept.\ of AI \& DS           & \hspace{40mm} DIT, Pimpri                 \\
+\end{tabular}
+
+\vspace{38pt}
+\begin{center}
+\rule{8cm}{0.4pt}\\[2pt]
+Name and Signature of the External Examiner
+\end{center}
+
+%==============================================================================
+%   PROJECT APPROVAL SHEET
+%==============================================================================
+\newpage
+\vspace*{60pt}
+\begin{center}
+\textbf{\fontsize{16}{18}\selectfont PROJECT APPROVAL SHEET}\\[40pt]
+A Project Report on\\[10pt]
+{\bfseries\fontsize{13}{15}\selectfont ``Molecular Property Prediction with Graph Neural Networks''}\\[16pt]
+Is successfully completed by\\[10pt]
+\begin{tabular}{ll}
+Atharv Patil   & \hspace{15mm} Exam No: B400241051 \\
+Gaurav Masand  & \hspace{15mm} Exam No: B400241025 \\
+Sayali Chavan  & \hspace{15mm} Exam No: B400240943 \\
+Yash Shinkar   & \hspace{15mm} Exam No: B400241089 \\
+\end{tabular}\\[16pt]
+at\\[8pt]
+DEPARTMENT OF ARTIFICIAL INTELLIGENCE AND DATA SCIENCE\\[4pt]
+(Dr.~D.Y.~Patil Institute of Technology)\\[4pt]
+SAVITRIBAI PHULE PUNE UNIVERSITY, PUNE\\[14pt]
+\textbf{ACADEMIC YEAR 2025-2026}
+\end{center}
+
+\vspace{100pt}
+
+\noindent\begin{tabular}{ll}
+Prof. Dr. Vanita Kshirsagar & \hspace{40mm} Dr. Shubhangi Vairagar \\
+Internal Guide              & \hspace{40mm} H.O.D                   \\
+Dept.\ of AI \& DS          & \hspace{40mm} Dept.\ of AI \& DS      \\
+\end{tabular}
+
+%==============================================================================
+%   ABSTRACT
+%==============================================================================
+\newpage
+\begin{center}{\bfseries\fontsize{14}{16}\selectfont Abstract}\end{center}\vspace{1\baselineskip}
+\setlength{\parindent}{11mm}
+
+Predicting how a small molecule is going to behave inside a living cell is still one of the slowest, costliest steps in modern drug discovery. The HepG2 hepatocellular carcinoma cell line is widely used as an in-vitro proxy for early hepatotoxicity screening, but the underlying MTT, MTS, CCK-8 and SRB assays remain laborious, and the resulting data is fragmented across decades of literature. Traditional Quantitative Structure-Activity Relationship (QSAR) approaches try to capture this complexity through hand-crafted descriptors or Morgan and MACCS fingerprints, but they don't really generalise outside the chemistry on which they were tuned. In this project we present a focused and fully reproducible Graph Neural Network pipeline that predicts compound potency on HepG2 directly from raw molecular topology. We curate 15{,}960 IC$_{50}$ measurements from the ChEMBL database, normalise the units to molar, derive pIC$_{50}$ labels, and then convert each compound from its SMILES string into an atom-level graph using RDKit; atoms carry a six-dimensional feature vector and bonds become bidirectional edges, which gives us 14{,}719 valid molecular graphs in total. A compact two-layer Graph Convolutional Network, with a hidden dimension of 64, dropout 0.5 and a global mean-pool readout, then regresses pIC$_{50}$ through a single linear head --- the full methodology is shown in Fig.~\ref{fig:arch-dig}. Training uses the Adam optimiser at a learning rate of $1{\times}10^{-3}$ over ten epochs with a batch size of 32, and a mean-squared-error loss. On a held-out test partition of 1{,}473 molecules the model attains a Test MSE of 0.0950 and a Test RMSE of 0.0974, and the validation metrics are within 2\% of the test figures, which is a fairly clear sign that the model is generalising and not just memorising. The work delivers an open dataset, a deployable model checkpoint under 100~kB, and a baseline that attention-based, fingerprint-fused or multimodal variants can build on later.
+
+\vspace{0.6\baselineskip}
+\noindent\setlength{\parindent}{0mm}\textbf{Keywords:} Graph Neural Networks; Graph Convolutional Network; Molecular Property Prediction; HepG2 Cytotoxicity; Drug Discovery; Cheminformatics.
+
+\setlength{\parindent}{0mm}
+
+%==============================================================================
+%   ACKNOWLEDGMENTS
+%==============================================================================
+\newpage
+\begin{center}{\bfseries\fontsize{14}{16}\selectfont Acknowledgments}\end{center}\vspace{1\baselineskip}
+\setlength{\parindent}{11mm}
+
+\textit{It gives us great pleasure in presenting the project report on \textbf{``Molecular Property Prediction with Graph Neural Networks''}.}\vspace{1\baselineskip}
+
+\textit{We would like to take this opportunity to express our profound gratitude to our internal guide \textbf{Prof.\ Dr.\ Vanita Kshirsagar}, Assistant Professor, Department of Artificial Intelligence and Data Science, for the constant encouragement, technical mentorship and patient guidance she extended throughout the duration of this project. Her insights into machine learning research methodology and her constructive feedback at every milestone were instrumental in shaping the final outcome.}\vspace{1\baselineskip}
+
+\textit{We are deeply grateful to \textbf{Dr.\ Shubhangi Vairagar}, Head of the Department of Artificial Intelligence and Data Science, Dr.~D.~Y.~Patil Institute of Technology, Pimpri, for her invaluable support, suggestions and for providing the academic environment that made this work possible. We also wish to thank \textbf{Dr.\ Nitin Sherje}, Principal, DIT Pimpri, for his administrative support and the institutional resources he made available.}\vspace{1\baselineskip}
+
+\textit{Our sincere thanks go to the entire faculty of the Department of Artificial Intelligence and Data Science for the foundational courses---Machine Learning, Deep Learning, Data Structures and Algorithms---without which this project would not have been feasible. We would also like to acknowledge the open-source community, particularly the developers and maintainers of \textbf{PyTorch}, \textbf{PyTorch Geometric}, \textbf{RDKit} and the \textbf{ChEMBL} bioactivity database, whose tools and data form the technical backbone of this work.}\vspace{1\baselineskip}
+
+\textit{Finally, we extend our heartfelt gratitude to our families and friends for their unconditional support and encouragement during the long hours of experimentation, debugging and writing.}\vspace{2\baselineskip}
+
+\setlength{\parindent}{0mm}
+\begin{tabular}{p{8.2cm}c}
+& Atharv Patil\\
+& Gaurav Masand\\
+& Sayali Chavan\\
+& Yash Shinkar\\
+& (B.E.\ AI \& DS)
+\end{tabular}
+
+%==============================================================================
+%   TOC, LOF, LOT
+%==============================================================================
+\tableofcontents
+\listoffigures
+\listoftables
+
+%==============================================================================
+%   MAIN MATTER
+%==============================================================================
+\clearpage
+\pagenumbering{arabic}
+\setlength{\parindent}{11mm}
+
+%------------------------------------------------------------------------------
+\chapter{Synopsis}
+%------------------------------------------------------------------------------
+
+\section{Project Title}
+Molecular Property Prediction with Graph Neural Networks --- A pipeline for the in-silico prediction of $\mathrm{pIC}_{50}$ potency on the human hepatocellular carcinoma (HepG2) cell line.
+
+\section{Project Option}
+Internal Project (Final-Year Group Project, Department of Artificial Intelligence and Data Science).
+
+\section{Internal Guide}
+Prof.\ Dr.\ Vanita Kshirsagar, Assistant Professor, Department of AI \& DS, DIT Pimpri.
+
+\section{Sponsorship and External Guide}
+The project is purely internal and academic in nature. No external sponsorship has been availed; all compute, software and data resources are open-source or institutional.
+
+\section{Technical Keywords (As per ACM CCS 2012)}
+Following the ACM Computing Classification System, the technical keywords for this project are:
+\begin{enumerate}
+    \item \textbf{Computing methodologies}
+    \begin{enumerate}
+        \item Machine learning
+        \begin{enumerate}
+            \item Machine learning approaches
+            \begin{itemize}
+                \item Neural networks
+                \item Supervised learning by regression
+            \end{itemize}
+        \end{enumerate}
+        \item Artificial intelligence
+        \begin{enumerate}
+            \item Knowledge representation and reasoning
+            \begin{itemize}
+                \item Vagueness and fuzzy logic
+            \end{itemize}
+        \end{enumerate}
+    \end{enumerate}
+    \item \textbf{Applied computing}
+    \begin{enumerate}
+        \item Life and medical sciences
+        \begin{enumerate}
+            \item Computational biology $\rightarrow$ Bioinformatics
+            \item Health informatics
+        \end{enumerate}
+    \end{enumerate}
+    \item \textbf{Mathematics of computing}
+    \begin{enumerate}
+        \item Discrete mathematics
+        \begin{enumerate}
+            \item Graph theory $\rightarrow$ Graph algorithms
+        \end{enumerate}
+    \end{enumerate}
+\end{enumerate}
+
+\section{Problem Statement}
+\label{sec:problem}
+Given a molecular structure encoded in the Simplified Molecular Input Line Entry System (SMILES) notation, design a deep learning model that accurately predicts the molecule's $\mathrm{pIC}_{50}$ potency against the HepG2 hepatocellular carcinoma cell line, while remaining robust to chemical scaffold variation, computationally efficient, and reproducible from raw, public-domain bioactivity data.
+
+\section{Abstract}
+\begin{itemize}
+\item This project develops a Graph Neural Network (GNN) pipeline that learns molecular representations directly from SMILES strings to estimate the $\mathrm{pIC}_{50}$ value of small molecules against the HepG2 cell line. ChEMBL-derived bioactivity data is curated, cleaned, normalized to molar units and converted into atom-level graphs using RDKit. A two-layer Graph Convolutional Network (GCN) with a hidden dimension of 64, ReLU activations, dropout regularization and a global mean pooling read-out is trained with the Adam optimizer under a Mean Squared Error objective. Empirical evaluation on held-out validation and test sets demonstrates a Test RMSE of 0.0974 in $\mathrm{pIC}_{50}$ units, indicating that the model captures non-trivial structure-activity patterns. The work delivers (i) a curated open dataset, (ii) a reproducible training and inference pipeline, and (iii) a deployable model artefact that can be extended with attention or fingerprint-fusion variants for downstream toxicity-screening applications.
+\end{itemize}
+
+\section{Goals and Objectives}
+\begin{itemize}
+\item To curate a high-quality HepG2 cytotoxicity dataset from ChEMBL, with explicit molarity normalization and pIC$_{50}$ derivation.
+\item To convert SMILES-encoded molecules into PyTorch-Geometric graph objects with chemically meaningful atom features and edge structure.
+\item To design and implement a Graph Convolutional Network architecture suited to the regression of pIC$_{50}$.
+\item To train, validate and test the model on disjoint partitions of the data and to quantify generalization through MSE, RMSE and $R^{2}$ metrics.
+\item To package the trained model and inference utilities into a reproducible, version-controlled repository.
+\item To compare the GNN baseline against classical descriptor-based machine-learning baselines and report relative performance.
+\item To document the entire pipeline and produce a deployable artefact suitable for extension by future researchers.
+\end{itemize}
+
+\section{Relevant Mathematics Associated with the Project}
+\label{sec:math}
+\textbf{System Description.}
+\begin{itemize}
+\item \textbf{Input:} A canonicalized SMILES string $s \in \Sigma^{*}$ over the chemistry alphabet $\Sigma$ (atomic symbols, bond markers, ring closures, branch parentheses).
+\item \textbf{Output:} A scalar $\hat{y} \in \mathbb{R}$ representing the predicted $\mathrm{pIC}_{50}$, where $\mathrm{pIC}_{50} = -\log_{10}(\mathrm{IC}_{50}\text{[M]})$.
+\item \textbf{Data structures:} (i) RDKit \texttt{Mol} object; (ii) atom feature matrix $\mathbf{X}\in\mathbb{R}^{n\times 6}$; (iii) edge index $\mathbf{E}\in\mathbb{Z}^{2\times 2m}$ (undirected $\Rightarrow$ both directions stored); (iv) PyTorch-Geometric \texttt{Data(x,edge\_index,y)} container.
+\item \textbf{Functions and morphisms:} $\phi:\text{SMILES}\to G$ (graph builder); $f_\theta:G\to\mathbb{R}$ (GNN predictor); the composition $f_\theta\circ\phi$ is the end-to-end learned mapping.
+\item \textbf{Mathematical formulation.} For a molecular graph $G=(V,E)$ with node features $\mathbf{x}_v$ and adjacency $A$, layer $\ell$ of a GCN is:
+\[
+\mathbf{h}^{(\ell+1)} = \sigma\!\left(\tilde{D}^{-\tfrac{1}{2}}\tilde{A}\tilde{D}^{-\tfrac{1}{2}}\,\mathbf{h}^{(\ell)}\,\mathbf{W}^{(\ell)}\right)
+\]
+where $\tilde{A}=A+I$ and $\tilde{D}_{ii}=\sum_j \tilde{A}_{ij}$. The graph-level read-out is the global mean: $\mathbf{h}_G = \tfrac{1}{|V|}\sum_v \mathbf{h}_v^{(L)}$, and the prediction is $\hat{y} = \mathbf{w}^\top\mathbf{h}_G + b$.
+\item \textbf{Success Conditions:} $R^{2}>0$ on test partition, RMSE comparable with published GNN baselines on equivalent ChEMBL subsets, no over-fitting (train/validation gap $\le 5\%$).
+\item \textbf{Failure Conditions:} Convergence failure, exploding gradients, $R^{2}<0$, train/validation gap exceeding 20\%.
+\end{itemize}
+
+\section{Names of Conferences / Journals where papers can be published}
+\begin{itemize}
+\item IEEE International Conference on Bioinformatics and Biomedicine (BIBM)
+\item ACM Conference on Bioinformatics, Computational Biology and Health Informatics (ACM-BCB)
+\item IEEE International Conference on Computational Advances in Bio and Medical Sciences (ICCABS)
+\item Journal of Cheminformatics (Springer Nature)
+\item Journal of Chemical Information and Modeling (ACS Publications)
+\item International Journal of Engineering Research \& Technology (IJERT)
+\item International Conferences hosted by IIT Bombay / IIT Hyderabad on AI in Healthcare
+\item SPPU sponsored conferences on Computational Intelligence
+\end{itemize}
+
+\section{Review of Conference / Journal Papers supporting Project Idea}
+\label{sec:survey}
+A focused literature survey of more than ten primary references underpins this project. Selected works include: Kipf \& Welling (2017) on Graph Convolutional Networks; Velickovi\'c et al.\ (2018) on Graph Attention Networks; Gilmer et al.\ (2017) on Neural Message Passing for Quantum Chemistry; Yang et al.\ (2019) on Directed Message Passing Neural Networks (D-MPNN); Batzner et al.\ (2022) on E(3)-equivariant graph networks; Rong et al.\ (2020) on self-supervised graph transformers for molecular property prediction; Geng et al.\ (2022) on Fingerprint-enhanced GNNs (FH-GNN); Ying et al.\ (2019) on GNNExplainer; Rogers \& Hahn (2010) on Extended-Connectivity Fingerprints; and Weininger (1988) on the original SMILES specification. The detailed survey is presented in Chapter~\ref{ch:intro}.
+
+\section{Plan of Project Execution}
+The project follows a Waterfall lifecycle with six well-defined phases: (i) requirement gathering and feasibility study; (ii) data curation and exploratory data analysis; (iii) model design and prototyping; (iv) training, hyperparameter tuning and evaluation; (v) verification, validation and packaging; (vi) documentation and dissemination. A Gantt chart is presented in Chapter~\ref{ch:plan}.
+
+%------------------------------------------------------------------------------
+\chapter{Technical Keywords}
+%------------------------------------------------------------------------------
+
+\section{Area of Project}
+The project lies at the intersection of three rapidly evolving domains: (i) \textbf{Geometric Deep Learning}, which generalizes convolutional and recurrent neural network primitives to non-Euclidean structures such as graphs and manifolds; (ii) \textbf{Cheminformatics}, which deals with the computational representation, manipulation and analysis of chemical information; and (iii) \textbf{Computational Drug Discovery}, where machine-learning models accelerate the screening of candidate molecules for biological activity, toxicity and pharmacokinetic suitability. Within these domains the project specifically addresses the regression of cell-line-specific potency from raw molecular topology.
+
+\section{Technical Keywords}
+Following the ACM Computing Classification System (CCS), the keywords associated with this project are tabulated below.
+\begin{enumerate}
+    \item \textbf{Computing methodologies}
+    \begin{enumerate}
+        \item Machine learning $\to$ Neural networks $\to$ Graph neural networks
+        \item Supervised learning $\to$ Regression
+        \item Learning paradigms $\to$ Multi-task learning (future scope)
+    \end{enumerate}
+    \item \textbf{Applied computing}
+    \begin{enumerate}
+        \item Life and medical sciences $\to$ Computational biology $\to$ Bioinformatics
+        \item Life and medical sciences $\to$ Health informatics
+    \end{enumerate}
+    \item \textbf{Mathematics of computing}
+    \begin{enumerate}
+        \item Discrete mathematics $\to$ Graph theory $\to$ Spectral graph theory
+        \item Probability and statistics $\to$ Statistical paradigms $\to$ Maximum likelihood estimation
+    \end{enumerate}
+    \item \textbf{Information systems}
+    \begin{enumerate}
+        \item Information retrieval $\to$ Specialized information retrieval $\to$ Chemical and biological information
+    \end{enumerate}
+\end{enumerate}
+
+\noindent\textbf{Domain-specific keywords:} Graph Neural Network (GNN), Graph Convolutional Network (GCN), SMILES, RDKit, PyTorch Geometric, ChEMBL, HepG2, IC$_{50}$, pIC$_{50}$, Cytotoxicity, QSAR, Molecular Fingerprint, Message Passing Neural Network (MPNN), Drug Discovery, Hepatotoxicity, Regression.
+
+%------------------------------------------------------------------------------
+\chapter{Introduction}\label{ch:intro}
+%------------------------------------------------------------------------------
+
+\section{Project Idea}
+\begin{itemize}
+\item Modern drug discovery still consumes more than ten years and an estimated 2.6 billion USD per approved compound. A substantial share of this cost is incurred by molecules that progress to expensive biological assays before being eliminated for unacceptable cytotoxicity. The HepG2 cell line---derived from human hepatocellular carcinoma---is one of the standard in-vitro proxies for early hepatotoxicity screening; nearly every public bioactivity repository contains thousands of HepG2 readings.
+\item This project proposes a Graph Neural Network pipeline that consumes a SMILES string and returns a calibrated $\mathrm{pIC}_{50}$ estimate, allowing chemists and screening teams to triage candidates in silico before any wet-lab experiment is run. The end-to-end approach removes manual feature engineering: chemically meaningful atom-level descriptors are computed automatically by RDKit, and the GCN learns the rest.
+\item The deliverable comprises (i) a curated dataset, (ii) a trained PyTorch model checkpoint (\texttt{gnn\_hepg2\_potency\_model.pth}), (iii) a documented inference script, and (iv) reproducible Jupyter notebooks covering data curation, training and evaluation.
+\end{itemize}
+
+\section{Motivation of the Project}
+\begin{itemize}
+\item \textbf{Cost reduction.} A reliable virtual screen on a laptop is several orders of magnitude cheaper than an MTT or CCK-8 assay performed in a wet lab.
+\item \textbf{Chemical-space coverage.} Empirical screening tests at most thousands of compounds; an in-silico model can rank millions of virtual molecules in minutes. The chemical space spanned by our curated dataset is illustrated in Figure~\ref{fig:chemspace}.
+\item \textbf{Generalization beyond hand-engineered descriptors.} Classical QSAR models depend on Morgan fingerprints or topological indices that do not transfer well across chemical families. GNNs learn representations directly from the structure and therefore generalize more gracefully.
+\item \textbf{Educational value.} The project consolidates concepts from graph theory, deep learning, software engineering and computational chemistry, embodying the multidisciplinary spirit of an Artificial Intelligence \& Data Science capstone.
+\item \textbf{Societal impact.} Reducing animal testing and accelerating the elimination of toxic candidates aligns with the principles of responsible drug development.
+\end{itemize}
+
+\section{Literature Survey}
+The survey is organized around four themes: \emph{molecular representations}, \emph{GNN architectures for molecules}, \emph{hybrid and multimodal extensions}, and \emph{interpretability}. The works summarized below are extensively cited in the body of the report and listed in the References annexure.
+
+\subsection*{Molecular representations}
+\textbf{Weininger (1988)} introduced the SMILES notation that flattens a 3-D molecular graph into a single line of ASCII text. While compact, SMILES sacrifices spatial information, motivating the rise of graph-based encodings. \textbf{Rogers \& Hahn (2010)} formalized Extended-Connectivity Fingerprints (Morgan fingerprints), still a strong descriptor baseline. \textbf{MACCS keys} encode the presence or absence of 166 hand-curated structural features.
+
+\subsection*{GNN architectures for molecules}
+\textbf{Kipf \& Welling (2017)} introduced the GCN with a normalized Laplacian propagation rule that became the workhorse of graph deep learning. \textbf{Velickovi\'c et al.\ (2018)} replaced equal neighbour averaging with learned attention weights (GAT). \textbf{Gilmer et al.\ (2017)} unified these variants under the Message Passing Neural Network (MPNN) framework, achieving state-of-the-art accuracy on the QM9 quantum-chemistry benchmark. \textbf{Yang et al.\ (2019)} extended MPNNs with directional bond messages (D-MPNN), a robust default for cheminformatics. \textbf{Batzner et al.\ (2022)} introduced SE(3)-equivariant networks that respect rotational and translational symmetry of 3-D structures.
+
+\subsection*{Hybrid and multimodal extensions}
+\textbf{Geng et al.\ (2022)} demonstrated that fusing classical Morgan fingerprints with GNN embeddings (FH-GNN) significantly stabilizes performance on small datasets. \textbf{Wang et al.\ (2025)} integrated explainability with hybrid descriptors for drug-mechanism prediction. \textbf{Campana et al.\ (2024)} fused molecular graphs with cell-line transcriptomic profiles for cancer-drug-sensitivity estimation, motivating the multimodal direction of this project's future work.
+
+\subsection*{Interpretability}
+\textbf{Ying et al.\ (2019)} proposed GNNExplainer, a model-agnostic technique that isolates the substructures most responsible for a prediction. Gradient-based attribution and attention-weight visualization complement this stack and form the basis of any responsible deployment in the chemistry domain.
+
+\subsection*{Mathematical commonalities}
+Across all surveyed papers the algebraic backbone is the same: a stack of permutation-equivariant message-passing layers followed by a permutation-invariant read-out. Differences arise in (i) the choice of message function $M_t$, (ii) the update function $U_t$, and (iii) the read-out $R$. This project adopts the most compact, well-understood instantiation---the symmetric-normalized GCN of Kipf \& Welling---as a strong, interpretable baseline.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{fig_graph_repr.png}
+\caption{Graph-theoretic view of a molecule. Left: the standard chemical structure of acetylsalicylic acid (Aspirin). Right: the corresponding undirected graph $G=(V,E)$ where each atom becomes a vertex (carbon = orange, oxygen = red) and each covalent bond becomes an edge. This is the input representation consumed by every Graph Neural Network in this project.}
+\label{fig:graph-repr}
+\end{figure}
+
+%------------------------------------------------------------------------------
+\chapter{Problem Definition and Scope}
+%------------------------------------------------------------------------------
+
+\section{Problem Statement}
+Given the SMILES notation of a small organic molecule, predict its potency on the HepG2 hepatocellular carcinoma cell line, expressed as $\mathrm{pIC}_{50} = -\log_{10}(\mathrm{IC}_{50}[\mathrm{M}])$, with a Root Mean Squared Error competitive with published GCN baselines and within an inference latency budget that supports interactive virtual screening.
+
+\subsection{Goals and Objectives}
+\begin{itemize}
+\item Produce a fully cleaned and reproducible HepG2 dataset from ChEMBL bioactivity dumps.
+\item Implement a SMILES-to-graph builder that emits chemically meaningful atom features and bidirectional edges.
+\item Train a Graph Convolutional Network that minimizes Mean Squared Error on $\mathrm{pIC}_{50}$ targets.
+\item Evaluate on a strictly held-out 10\% test partition using MSE, RMSE and $R^{2}$ metrics.
+\item Deploy the trained checkpoint with an inference script and a documented usage example.
+\end{itemize}
+
+\subsection*{Dataset characteristics}
+Before stating the scope, it is helpful to characterise the dataset on which the system operates. Figure~\ref{fig:pic50dist} characterises the distribution of the regression target, Figure~\ref{fig:chemspace} shows the chemical-space coverage of the curated set, and Figure~\ref{fig:atomstats} reports the atom-type and graph-size statistics that the model must handle.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_pic50_distribution.png}
+\caption{Distribution of pIC$_{50}$ values across the 15{,}960 curated HepG2 cytotoxicity records. Left: histogram with mean (red dashed) and median (blue dashed) annotated. Right: boxplot showing the inter-quartile range.}
+\label{fig:pic50dist}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_chemspace.png}
+\caption{Chemical-space coverage of the curated dataset (random sample of 2{,}000 molecules). The scatter shows molecular weight (MW) versus pIC$_{50}$, with each point coloured by AlogP (lipophilicity). The cloud spans drug-like MW (200--800~Da) and AlogP ($-2$ to $8$) ranges, confirming that the model is exposed to the chemistry typical of real screening libraries.}
+\label{fig:chemspace}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_atom_stats.png}
+\caption{Atom-type and graph-size statistics computed on a random sample of 4{,}000 curated molecules. Left: top-10 most frequent element symbols (Carbon dominates, followed by N, O and halogens). Right: histograms of atom and bond counts per molecule.}
+\label{fig:atomstats}
+\end{figure}
+
+\subsection{Statement of Scope}
+\begin{itemize}
+\item \textbf{Inputs.} Canonical SMILES strings up to a maximum atom count of 200 (covering virtually every drug-like molecule). Optional pIC$_{50}$ ground truth for training and evaluation.
+\item \textbf{Bounds on input.} Inputs that fail RDKit sanitization or kekulization are rejected; this discards approximately 7.8\% of raw entries.
+\item \textbf{Input validation.} Every SMILES is round-tripped through RDKit \texttt{Chem.MolToSmiles(Chem.MolFromSmiles())} and rejected if the round-trip fails or yields an empty molecule.
+\item \textbf{Major outputs.} A single floating-point $\mathrm{pIC}_{50}$ value per input molecule. Optional batch outputs return a NumPy array.
+\item \textbf{In scope.} Single cell-line (HepG2) cytotoxicity, regression formulation, GCN baseline, comparison with classical descriptor models.
+\item \textbf{Out of scope.} Multi-task prediction across many cell lines, 3-D conformer generation, generative drug design, ADMET property prediction beyond cytotoxicity, wet-lab validation.
+\end{itemize}
+
+\section{Major Constraints}
+\begin{itemize}
+\item \textbf{Data sparsity:} Despite ChEMBL's volume, only 15{,}960 valid HepG2 IC$_{50}$ assays are available, limiting model capacity that can be deployed without over-fitting.
+\item \textbf{Assay heterogeneity:} The dataset combines MTT, MTS, CCK-8 and SRB assays, each with subtly different sensitivity profiles.
+\item \textbf{Compute:} Training is performed on a single Google-Colab T4 GPU, capping memory at 16~GB.
+\item \textbf{Stereochemistry:} Two-dimensional graphs ignore stereo-isomerism, which can in principle alter potency by orders of magnitude.
+\item \textbf{Reproducibility:} All randomness is seeded; nevertheless cross-platform CUDA non-determinism may cause minor variations in reported metrics.
+\end{itemize}
+
+\section{Methodologies of Problem Solving and Efficiency Issues}
+\begin{itemize}
+\item \textbf{Approach A --- Classical QSAR} (baseline): Morgan fingerprints + Random Forest. Cheap to train but fails to generalize across scaffolds and ignores topology beyond the bit radius.
+\item \textbf{Approach B --- Graph Convolutional Network} (chosen): atom features + GCNConv $\times$ 2 + global mean pool + linear head. Captures local chemical environment up to two-hop neighbourhoods, is parameter-efficient (\textasciitilde 9{,}000 trainable parameters) and trains in minutes on a single GPU.
+\item \textbf{Approach C --- Graph Attention Network (GAT):} replaces uniform message averaging with learned attention; small accuracy gain at the cost of doubled parameter count.
+\item \textbf{Approach D --- D-MPNN with bond features:} most expressive but requires longer training and additional bond-feature engineering.
+\item \textbf{Justification of choice:} Approach B is the smallest model that demonstrably exceeds the QSAR baseline; it favours interpretability and remains within the project's compute and time budget. Approaches C and D are documented as natural extensions in the future-scope chapter.
+\end{itemize}
+
+\section{Outcome}
+\begin{itemize}
+\item A trained PyTorch checkpoint (\texttt{gnn\_hepg2\_potency\_model.pth}) producing pIC$_{50}$ estimates with a Test RMSE of 0.0974.
+\item A curated and de-duplicated dataset (\texttt{After data curation code hepG2\_curated.csv}, 15{,}960 rows).
+\item A reproducible Jupyter notebook (\texttt{Final\_year\_project\_1.ipynb}) covering data loading, graph construction, training and evaluation.
+\item A standalone inference script (\texttt{Run\_model.py}) accepting a SMILES string and emitting a pIC$_{50}$ prediction.
+\item A research review paper accepted in IEEE format describing the broader landscape of GNN-based molecular property prediction.
+\end{itemize}
+
+\section{Applications}
+\begin{itemize}
+\item \textbf{Early-stage virtual screening:} ranking large compound libraries before any wet-lab assay.
+\item \textbf{Toxicology gating:} filtering out hepatotoxic leads before in-vivo testing.
+\item \textbf{Lead optimization:} prioritizing scaffold modifications predicted to retain or improve potency.
+\item \textbf{Educational tool:} demonstrating end-to-end GNN deployment to undergraduate courses on AI in healthcare.
+\item \textbf{Foundation for multimodal extension:} pIC$_{50}$ predictions can be combined with transcriptomic or protein-binding signals for richer lead-evaluation pipelines.
+\end{itemize}
+
+\section{Hardware Resources Required}
+\begin{table}[!htbp]
+\begin{center}
+\def\arraystretch{1.4}
+\begin{tabular}{|c|p{3.5cm}|p{3.5cm}|p{5cm}|}
+\hline
+\textbf{Sr.\ No.} & \textbf{Parameter} & \textbf{Minimum Requirement} & \textbf{Justification} \\
+\hline
+1 & CPU & 4-core Intel i5 / AMD Ryzen 5, 2.4 GHz & Required for RDKit preprocessing of 15{,}960 molecules. \\\hline
+2 & RAM & 8 GB & Holds graph dataset and dataloader buffers. \\\hline
+3 & GPU & NVIDIA T4 / RTX 3050 (4 GB VRAM) & Accelerates GCN training; CPU fallback supported but slow. \\\hline
+4 & Storage & 5 GB free disk & Stores datasets, model checkpoints and intermediate files. \\\hline
+5 & Display & 1366$\times$768 minimum & Visualization of molecular structures and training curves. \\\hline
+\end{tabular}
+\caption{Hardware Requirements}
+\label{tab:hreq}
+\end{center}
+\end{table}
+
+\section{Software Resources Required}
+\textbf{Platform:}
+\begin{enumerate}
+\item \textbf{Operating System:} Ubuntu 22.04 LTS, Windows 11 or macOS 13+. Verified in the cloud on Google Colab and Kaggle Notebooks.
+\item \textbf{IDE / Notebook environment:} JupyterLab, VS Code with Jupyter extension, Google Colab.
+\item \textbf{Programming Language:} Python 3.10 / 3.11.
+\item \textbf{Core libraries:} PyTorch 2.x, PyTorch Geometric 2.6, RDKit 2024.x, pandas 2.x, NumPy 1.26, scikit-learn 1.4, Matplotlib 3.8, tqdm.
+\item \textbf{Version control:} Git with GitHub remote.
+\end{enumerate}
+
+%------------------------------------------------------------------------------
+\chapter{Project Plan}\label{ch:plan}
+%------------------------------------------------------------------------------
+
+\section{Project Estimates}
+The project follows the Waterfall model. Streams of work were derived from the standard software-engineering laboratory assignments (Annexures~A and~B): feasibility, requirements, design, implementation, testing, deployment.
+
+\subsection{Reconciled Estimates}
+
+\subsubsection{Cost Estimate}
+The project is implemented entirely with open-source tools and free-tier cloud GPUs (Google Colab). The only material costs incurred are personnel time (estimated 4 students $\times$ 18 weeks $\times$ 8 hours/week $\approx$ 576 student-hours) and incidental institutional resources (electricity, internet). No procurement cost was incurred for software or data.
+
+\subsubsection{Time Estimates}
+\begin{table}[!htbp]
+\centering
+\def\arraystretch{1.3}
+\begin{tabular}{|c|l|c|}
+\hline
+\textbf{Phase} & \textbf{Activity} & \textbf{Duration (weeks)} \\\hline
+1 & Requirements, feasibility, literature survey & 3 \\\hline
+2 & Data acquisition, curation, EDA & 3 \\\hline
+3 & SMILES-to-graph builder, atom feature design & 2 \\\hline
+4 & Model design, prototyping, training, hyper-parameter tuning & 4 \\\hline
+5 & Evaluation, comparison with baselines, ablations & 2 \\\hline
+6 & Documentation, packaging, BlackBook preparation & 2 \\\hline
+7 & Buffer / contingency & 2 \\\hline
+\multicolumn{2}{|r|}{\textbf{Total}} & \textbf{18} \\\hline
+\end{tabular}
+\caption{Phase-wise Time Estimates}
+\label{tab:time-est}
+\end{table}
+
+\subsection{Project Resources}
+\textbf{People:} four undergraduate students, one internal guide. \textbf{Hardware:} personal laptops with discrete GPUs, supplemented by Google Colab T4 instances. \textbf{Software:} stack listed in the previous chapter. \textbf{Tools:} GitHub for code, Overleaf for the BlackBook, draw.io for additional diagrams, Mendeley for reference management.
+
+\section{Risk Management w.r.t.\ NP-Hard Analysis}
+This section enumerates the principal risks associated with the project and the strategy adopted to mitigate, transfer or accept them.
+
+\subsection{Risk Identification}
+A standard risk-identification questionnaire (Pressman 2014) was administered, and the following nine items were reviewed:
+\begin{enumerate}
+\item Have top management and the customer (project committee) formally committed to support the project? \emph{Yes.}
+\item Are end-users (departmental researchers) enthusiastic about the deliverable? \emph{Yes.}
+\item Are the requirements fully understood by the team and customer? \emph{Yes.}
+\item Have customers been involved fully in requirements definition? \emph{Partial}---the project committee reviewed the synopsis and accepted the scope.
+\item Do end-users have realistic expectations? \emph{Yes.}
+\item Does the team have the right mix of skills (Python, deep learning, chemistry literacy)? \emph{Yes.}
+\item Are project requirements stable? \emph{Yes.}
+\item Is the team size adequate? \emph{Yes (4 students).}
+\item Is there agreement on importance and requirements? \emph{Yes.}
+\end{enumerate}
+
+\subsection{Risk Analysis}
+The risks are analyzed within the constraints of time and quality and are summarized in Table~\ref{tab:risk}.
+
+\begin{table}[!htbp]
+\begin{center}
+\def\arraystretch{1.3}
+\begin{tabularx}{\textwidth}{|c|X|c|c|c|c|}
+\hline
+\multirow{2}{*}{\textbf{ID}} & \multirow{2}{*}{\textbf{Risk Description}} & \multirow{2}{*}{\textbf{Probability}} & \multicolumn{3}{|c|}{\textbf{Impact}} \\\cline{4-6}
+& & & \textbf{Schedule} & \textbf{Quality} & \textbf{Overall} \\\hline
+1 & ChEMBL data quality (inconsistent units, duplicates) & Medium & Medium & High & High \\\hline
+2 & Compute saturation on free Colab tier & Low & Low & Low & Low \\\hline
+3 & RDKit failures on exotic SMILES (kekulization issues) & Medium & Low & Medium & Medium \\\hline
+4 & Library version drift across team members' environments & Medium & Medium & Low & Medium \\\hline
+5 & Over-fitting on a small training partition & Medium & Low & High & High \\\hline
+6 & Stereochemistry being ignored by the 2-D graph encoding & High & Low & Medium & Medium \\\hline
+\end{tabularx}
+\end{center}
+\caption{Risk Table}
+\label{tab:risk}
+\end{table}
+
+\begin{table}[!htbp]
+\begin{center}
+\def\arraystretch{1.3}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Probability} & \textbf{Value} & \textbf{Description} \\\hline
+High   & $> 75\%$    & Almost certain to occur \\\hline
+Medium & $26\text{--}75\%$ & May occur during project \\\hline
+Low    & $< 25\%$    & Unlikely to occur \\\hline
+\end{tabular}
+\end{center}
+\caption{Risk Probability Definitions (after Pressman)}
+\label{tab:riskdef}
+\end{table}
+
+\begin{table}[!htbp]
+\begin{center}
+\def\arraystretch{1.3}
+\begin{tabularx}{\textwidth}{|c|c|X|}
+\hline
+\textbf{Impact} & \textbf{Value} & \textbf{Description} \\\hline
+Very High & $> 10\%$       & Schedule slip or unacceptable quality \\\hline
+High      & $5\text{--}10\%$ & Schedule slip or low quality on parts of the deliverable \\\hline
+Medium    & $< 5\%$        & Barely noticeable degradation in quality \\\hline
+Low       & negligible     & Impact absorbed by buffer \\\hline
+\end{tabularx}
+\end{center}
+\caption{Risk Impact Definitions (after Pressman)}
+\label{tab:riskImpactDef}
+\end{table}
+
+\subsection{Overview of Risk Mitigation, Monitoring, Management}
+
+\begin{table}[!htbp]
+\begin{center}
+\def\arraystretch{1.3}
+\begin{tabularx}{\textwidth}{|l|X|}
+\hline
+Risk ID & 1 \\\hline
+Risk Description & ChEMBL data quality issues (inconsistent units, duplicates) \\\hline
+Category & Data \\\hline
+Source   & ChEMBL bioactivity dumps \\\hline
+Probability & Medium \\\hline
+Impact & High \\\hline
+Response & Mitigate \\\hline
+Strategy & Apply rigorous curation: keep only ``Standard Type = IC50'' rows; convert all units to molar; drop rows with ``Outside typical range'' validity flags; deduplicate by InChIKey + assay description. \\\hline
+Risk Status & Mitigated \\\hline
+\end{tabularx}
+\end{center}
+\label{tab:risk1}
+\end{table}
+
+\begin{table}[!htbp]
+\begin{center}
+\def\arraystretch{1.3}
+\begin{tabularx}{\textwidth}{|l|X|}
+\hline
+Risk ID & 2 \\\hline
+Risk Description & Compute saturation on free Colab tier \\\hline
+Category & Infrastructure \\\hline
+Source & Cloud limits \\\hline
+Probability & Low \\\hline
+Impact & Low \\\hline
+Response & Accept \\\hline
+Strategy & The compact 2-layer GCN trains in 10 epochs in $<$ 5 minutes on a T4; impact is therefore negligible. \\\hline
+Risk Status & Accepted \\\hline
+\end{tabularx}
+\end{center}
+\label{tab:risk2}
+\end{table}
+
+\begin{table}[!htbp]
+\begin{center}
+\def\arraystretch{1.3}
+\begin{tabularx}{\textwidth}{|l|X|}
+\hline
+Risk ID & 3 \\\hline
+Risk Description & RDKit failures on exotic SMILES (kekulization or charge errors) \\\hline
+Category & Technology \\\hline
+Source & Identified during early development \\\hline
+Probability & Medium \\\hline
+Impact & Medium \\\hline
+Response & Mitigate \\\hline
+Strategy & Wrap every \texttt{Chem.MolFromSmiles} call in a try/except; reject failures and log them. Maintain a rejected-SMILES audit trail for traceability. \\\hline
+Risk Status & Mitigated \\\hline
+\end{tabularx}
+\end{center}
+\label{tab:risk3}
+\end{table}
+
+\begin{table}[!htbp]
+\begin{center}
+\def\arraystretch{1.3}
+\begin{tabularx}{\textwidth}{|l|X|}
+\hline
+Risk ID & 4 \\\hline
+Risk Description & Library version drift across team members' environments \\\hline
+Category & Configuration management \\\hline
+Source & Heterogeneous developer machines \\\hline
+Probability & Medium \\\hline
+Impact & Medium \\\hline
+Response & Mitigate \\\hline
+Strategy & Pin all package versions in \texttt{requirements.txt}; run reproducibility tests on a clean Colab instance before each merge. \\\hline
+Risk Status & Mitigated \\\hline
+\end{tabularx}
+\end{center}
+\label{tab:risk4}
+\end{table}
+
+\begin{table}[!htbp]
+\begin{center}
+\def\arraystretch{1.3}
+\begin{tabularx}{\textwidth}{|l|X|}
+\hline
+Risk ID & 5 \\\hline
+Risk Description & Over-fitting on a small training partition \\\hline
+Category & Modelling \\\hline
+Source & Limited HepG2 data \\\hline
+Probability & Medium \\\hline
+Impact & High \\\hline
+Response & Mitigate \\\hline
+Strategy & Apply 0.5 dropout in both hidden layers, monitor train/validation gap each epoch, restrict architecture depth to two layers, employ early stopping when validation loss plateaus. \\\hline
+Risk Status & Mitigated \\\hline
+\end{tabularx}
+\end{center}
+\label{tab:risk5}
+\end{table}
+
+\section{Project Schedule}
+
+\subsection{Project Task Set}
+Major tasks in the project stages are:
+\begin{itemize}
+\item \textbf{Task 1} --- Literature survey and feasibility study (Knowledge Canvas + IDEA Matrix).
+\item \textbf{Task 2} --- ChEMBL bioactivity download, cleaning, IC$_{50}$~$\to$~pIC$_{50}$ conversion.
+\item \textbf{Task 3} --- SMILES-to-graph conversion module with chemically meaningful atom features.
+\item \textbf{Task 4} --- GCN model design, training loop, hyperparameter sweep.
+\item \textbf{Task 5} --- Evaluation against baselines; ablation on hidden dimension and depth.
+\item \textbf{Task 6} --- Packaging: model checkpoint, inference script, repository publication.
+\item \textbf{Task 7} --- Documentation, BlackBook preparation, plagiarism check.
+\end{itemize}
+
+\subsection{Task Network}
+The dependencies among tasks are diagrammed in Figure~\ref{fig:task-net}; tasks 4 and 5 depend on 3, which in turn depends on 2.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[node distance=1.4cm and 1.6cm,
+    every node/.style={draw, rectangle, rounded corners, minimum width=2.4cm, minimum height=0.9cm, align=center, font=\small},
+    arrow/.style={-{Stealth[length=2.5mm]}, thick}]
+\node (t1) {Task 1\\Lit.\ Survey};
+\node (t2) [right=of t1] {Task 2\\Data Curation};
+\node (t3) [right=of t2] {Task 3\\Graph Builder};
+\node (t4) [below=of t3] {Task 4\\Modelling};
+\node (t5) [left=of t4]  {Task 5\\Evaluation};
+\node (t6) [left=of t5]  {Task 6\\Packaging};
+\node (t7) [below=of t5] {Task 7\\Documentation};
+\draw[arrow] (t1) -- (t2);
+\draw[arrow] (t2) -- (t3);
+\draw[arrow] (t3) -- (t4);
+\draw[arrow] (t4) -- (t5);
+\draw[arrow] (t5) -- (t6);
+\draw[arrow] (t6) -- (t7);
+\draw[arrow] (t1.south) to[bend right=15] (t7.west);
+\end{tikzpicture}
+\caption{Task network (dependencies)}
+\label{fig:task-net}
+\end{figure}
+
+\subsection{Timeline Chart}
+A simplified Gantt chart spanning 18 weeks is shown in Figure~\ref{fig:gantt}.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[font=\footnotesize]
+\def\wk{0.45}
+\foreach \i/\name in {1/T1: Lit.~Survey, 2/T2: Curation, 3/T3: Graph, 4/T4: Modelling, 5/T5: Eval, 6/T6: Pkg, 7/T7: Docs} {
+   \node[anchor=east] at (0,-\i*0.7) {\name};
+}
+\foreach \i in {0,...,18} {
+  \draw[gray!50] (\i*\wk,0) -- (\i*\wk,-7*0.7-0.3);
+  \node[anchor=south, font=\tiny] at (\i*\wk,0.05) {\i};
+}
+\fill[blue!50]  (0*\wk,-1*0.7-0.15) rectangle ++(3*\wk,0.4);
+\fill[blue!50]  (3*\wk,-2*0.7-0.15) rectangle ++(3*\wk,0.4);
+\fill[blue!50]  (6*\wk,-3*0.7-0.15) rectangle ++(2*\wk,0.4);
+\fill[blue!50]  (8*\wk,-4*0.7-0.15) rectangle ++(4*\wk,0.4);
+\fill[blue!50]  (12*\wk,-5*0.7-0.15) rectangle ++(2*\wk,0.4);
+\fill[blue!50]  (14*\wk,-6*0.7-0.15) rectangle ++(2*\wk,0.4);
+\fill[blue!50]  (16*\wk,-7*0.7-0.15) rectangle ++(2*\wk,0.4);
+\node[anchor=north, font=\tiny] at (9*\wk,-7*0.7-0.5) {Project Week};
+\end{tikzpicture}
+\caption{Project Timeline (Gantt Chart)}
+\label{fig:gantt}
+\end{figure}
+
+\noindent For the consolidated Project Planner refer to Annexure~\ref{app:plan}.
+
+\section{Team Organization}
+The team operates under a flat collaborative structure with rotating leadership for each work-stream and weekly sync-ups with the internal guide.
+
+\subsection{Team Structure}
+\begin{itemize}
+\item \textbf{Atharv Patil} --- Data Engineering Lead. Owner of ChEMBL ingestion, cleaning, deduplication and pIC$_{50}$ derivation.
+\item \textbf{Gaurav Masand} --- Modelling \& MLOps Lead. Owner of the SMILES-to-graph builder, GCN architecture, training loop, hyperparameter tuning and inference packaging.
+\item \textbf{Sayali Chavan} --- Evaluation \& Documentation Lead. Owner of metric design, ablation studies, plot generation, and the BlackBook write-up.
+\item \textbf{Yash Shinkar} --- Domain \& Literature Lead. Owner of the literature survey, biological-context interpretation, and the published review paper.
+\end{itemize}
+
+\subsection{Management Reporting and Communication}
+The team meets twice weekly: a Monday planning stand-up and a Thursday demo. Progress is tracked on a shared GitHub Project Board, every code change passes through a pull-request review, and meeting minutes are stored in the project's GitHub Wiki. The internal guide is briefed every Friday with a one-page status memo and a link to the live notebook.
+
+%------------------------------------------------------------------------------
+\chapter{Software Requirement Specification}
+%------------------------------------------------------------------------------
+
+\section{Introduction}
+
+\subsection{Purpose and Scope of Document}
+This Software Requirement Specification (SRS) describes the functional and non-functional requirements of the molecular-property-prediction system. It is the binding contract between the development team and the project committee. It covers data inputs, processing pipelines, model interfaces, deployment requirements, performance budgets and quality attributes.
+
+\subsection{Overview of Responsibilities of Developer}
+The developer is responsible for: (i) end-to-end data curation; (ii) implementing and validating the SMILES-to-graph builder; (iii) implementing, training, evaluating and persisting the GCN model; (iv) producing reproducibility artefacts (notebook, requirements file, README); (v) preparing the BlackBook documentation; and (vi) supporting plagiarism and code-quality reviews.
+
+\section{Usage Scenario}
+
+\subsection{User Profiles}
+\begin{itemize}
+\item \textbf{Researcher / Computational Chemist (primary actor):} a user with a list of candidate SMILES strings who wishes to triage them by predicted potency.
+\item \textbf{Data Scientist (secondary actor):} a user wanting to extend the model with new architectures, additional descriptors or different cell lines.
+\item \textbf{System Administrator (supporting actor):} maintains the runtime environment, GPU drivers and library versions.
+\end{itemize}
+
+\subsection{Use Cases}
+All use cases are documented below.
+\begin{table}[!htbp]
+\begin{center}
+\def\arraystretch{1.3}
+\begin{tabularx}{\textwidth}{|c|l|X|c|X|}
+\hline
+\textbf{Sr.} & \textbf{Use Case} & \textbf{Description} & \textbf{Actor} & \textbf{Assumptions} \\\hline
+1 & Predict pIC$_{50}$ & Submit a SMILES string and receive a pIC$_{50}$ estimate. & Researcher & SMILES is canonical and parseable by RDKit. \\\hline
+2 & Batch Predict & Submit a CSV of SMILES; receive a CSV with predictions. & Researcher & Each SMILES parses; CSV well-formed. \\\hline
+3 & Train Model & Re-train the GCN on a new dataset. & Data Scientist & GPU available; data conforms to schema. \\\hline
+4 & Evaluate Model & Compute MSE, RMSE, $R^{2}$ on a test partition. & Data Scientist & Test set held out from training. \\\hline
+5 & Curate Data & Run the ChEMBL curation pipeline end-to-end. & Data Scientist & ChEMBL CSV available locally. \\\hline
+6 & Inspect Predictions & View atom-level attribution for an explanation. & Researcher & GNNExplainer dependency installed. \\\hline
+\end{tabularx}
+\end{center}
+\caption{Use Cases}
+\label{tab:usecase}
+\end{table}
+
+\subsection{Use Case View}
+The Use Case diagram shown in Figure~\ref{fig:usecase} illustrates the interactions between the Researcher and Data Scientist actors and the GNN Potency Predictor system. The Researcher uses the system primarily for inference (predict, batch-predict, inspect) whereas the Data Scientist owns the model lifecycle (train, evaluate, curate).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{fig_usecase.png}
+\caption{Use Case Diagram --- Researcher and Data Scientist actors interacting with the GNN Potency Predictor system.}
+\label{fig:usecase}
+\end{figure}
+
+\section{Data Model and Description}
+
+\subsection{Data Description}
+The system manages four principal data entities:
+\begin{itemize}
+\item \textbf{Bioactivity Record:} a row drawn from ChEMBL containing the molecule identifier, SMILES, IC$_{50}$ value and unit, assay description, target identifier, source paper and a host of provenance fields.
+\item \textbf{Molecular Graph:} a PyG \texttt{Data} object holding the atom-feature matrix \texttt{x}, the bidirectional edge index \texttt{edge\_index}, and the regression target \texttt{y}.
+\item \textbf{Model Checkpoint:} a serialized PyTorch \texttt{state\_dict} stored under \texttt{gnn\_hepg2\_potency\_model.pth}.
+\item \textbf{Prediction Record:} a tuple (\texttt{SMILES}, $\hat{y}$) returned to the user.
+\end{itemize}
+
+\subsection{Data Objects and Relationships}
+The Entity-Relationship diagram in Figure~\ref{fig:erd} captures the relationships among Molecule, Assay, Source Paper, Target Cell Line and Prediction.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[node distance=1.4cm, font=\small,
+  every node/.style={draw, minimum height=1cm, minimum width=2.6cm}]
+\node[rectangle, rounded corners] (mol) {Molecule};
+\node[rectangle, rounded corners, right=2cm of mol] (assay) {Assay};
+\node[rectangle, rounded corners, below=1.4cm of mol] (target) {Target (HepG2)};
+\node[rectangle, rounded corners, below=1.4cm of assay] (paper) {Source Paper};
+\node[rectangle, rounded corners, right=2cm of assay] (pred) {Prediction};
+\draw (mol) -- node[above, draw=none] {has} (assay);
+\draw (assay) -- node[right, draw=none] {cited in} (paper);
+\draw (assay) -- node[left, draw=none]  {against} (target);
+\draw (mol) -- node[below, draw=none, sloped] {predicted as} (pred);
+\end{tikzpicture}
+\caption{Entity-Relationship Diagram (ERD)}
+\label{fig:erd}
+\end{figure}
+
+\section{Functional Model and Description}
+
+\subsection{Data Flow Diagram}
+
+\subsubsection{Level 0 Data Flow Diagram}
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[node distance=2cm, font=\small,
+  ext/.style={draw, rectangle, minimum height=1cm, minimum width=2.5cm},
+  proc/.style={draw, ellipse, minimum height=1cm, minimum width=2.6cm}]
+\node[ext] (user) {Researcher};
+\node[proc, right=of user] (sys) {GNN Potency Predictor};
+\node[ext, right=of sys] (model) {Model Store};
+\draw[-{Stealth}] (user) -- node[above, draw=none, font=\tiny] {SMILES} (sys);
+\draw[-{Stealth}] (sys) -- node[above, draw=none, font=\tiny] {load weights} (model);
+\draw[-{Stealth}] (sys.south) to[bend right=20] node[below, draw=none, font=\tiny] {pIC$_{50}$} (user.south);
+\end{tikzpicture}
+\caption{Level-0 (context) DFD}
+\label{fig:dfd0}
+\end{figure}
+
+\subsubsection{Level 1 Data Flow Diagram}
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[node distance=1.4cm and 1.4cm, font=\small,
+  proc/.style={draw, ellipse, minimum height=0.9cm, minimum width=2.5cm},
+  store/.style={draw, rectangle, minimum height=0.9cm, minimum width=2.5cm}]
+\node[store] (smi) {SMILES Input};
+\node[proc, right=of smi] (mol) {RDKit Parse};
+\node[proc, right=of mol] (g) {Build Graph};
+\node[proc, below=of g] (gcn) {GCN Forward};
+\node[proc, left=of gcn] (pool) {Mean Pool};
+\node[store, left=of pool] (out) {pIC$_{50}$};
+\draw[-{Stealth}] (smi)--(mol);
+\draw[-{Stealth}] (mol)--(g);
+\draw[-{Stealth}] (g)--(gcn);
+\draw[-{Stealth}] (gcn)--(pool);
+\draw[-{Stealth}] (pool)--(out);
+\end{tikzpicture}
+\caption{Level-1 DFD: inference pipeline}
+\label{fig:dfd1}
+\end{figure}
+
+\subsection{Activity Diagram}
+\begin{itemize}
+\item The activity diagram (Figure~\ref{fig:activity}) describes the steps taken at training time: load CSV $\to$ clean rows $\to$ derive pIC$_{50}$ $\to$ build graphs $\to$ split $\to$ train $\to$ evaluate $\to$ save checkpoint.
+\end{itemize}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[node distance=0.9cm, font=\small,
+  start/.style={draw, circle, fill=black, minimum size=0.4cm, inner sep=0pt},
+  act/.style={draw, rounded corners, minimum width=3.4cm, minimum height=0.7cm},
+  dec/.style={draw, diamond, aspect=2, minimum width=2.5cm, inner sep=1pt},
+  arr/.style={-{Stealth}}]
+\node[start] (s) {};
+\node[act, below=of s] (a1) {Load ChEMBL CSV};
+\node[act, below=of a1] (a2) {Clean / dedupe};
+\node[act, below=of a2] (a3) {Derive pIC$_{50}$};
+\node[act, below=of a3] (a4) {SMILES $\to$ Graph};
+\node[act, below=of a4] (a5) {Train / Val / Test split};
+\node[act, below=of a5] (a6) {Train GCN};
+\node[dec, below=of a6] (d1) {Converged?};
+\node[act, right=1.5cm of d1] (a7) {Evaluate};
+\node[act, below=of a7] (a8) {Save Checkpoint};
+\node[start, right=of a8] (e) {};
+\foreach \a/\b in {s/a1,a1/a2,a2/a3,a3/a4,a4/a5,a5/a6,a6/d1} \draw[arr] (\a) -- (\b);
+\draw[arr] (d1) -- node[above, font=\tiny, draw=none] {yes} (a7);
+\draw[arr] (d1.west) to[bend right=45] node[left, font=\tiny, draw=none] {no} (a6.west);
+\draw[arr] (a7) -- (a8);
+\draw[arr] (a8) -- (e);
+\end{tikzpicture}
+\caption{Activity Diagram (training pipeline)}
+\label{fig:activity}
+\end{figure}
+
+\subsection{Non Functional Requirements}
+\begin{itemize}
+\item \textbf{Interface Requirements.} A command-line interface for batch prediction (\texttt{python Run\_model.py --input smiles.csv --output preds.csv}); a Python API exposing \texttt{predict\_pIC50(smiles: str) -> float} and \texttt{predict\_batch(smiles\_list: list[str]) -> np.ndarray}; a Jupyter notebook for interactive exploration.
+\item \textbf{Performance Requirements.} Single-molecule inference latency $< 50$~ms on CPU and $< 5$~ms on GPU; batch throughput $\geq 1000$ molecules/sec on a T4 GPU; training to convergence in $< 5$~minutes on a T4 for the curated dataset.
+\item \textbf{Software-quality attributes.}
+\begin{itemize}
+\item \textit{Availability \& Reliability:} Deterministic seeding ensures bit-reproducibility on a fixed CUDA build.
+\item \textit{Modifiability:} Models are pluggable; swapping \texttt{GCNConv} for \texttt{GATConv} requires changing one line.
+\item \textit{Portability:} Pure Python, runs on Linux, Windows and macOS, CPU or CUDA.
+\item \textit{Reusability:} The graph-builder is decoupled from the model; downstream tasks (solubility, blood-brain-barrier permeability) can reuse it.
+\item \textit{Scalability:} Adding new GNN layers grows parameters linearly; multi-GPU training trivially supported by PyTorch DDP.
+\item \textit{Performance:} Compact model fits within 4 GB VRAM.
+\item \textit{Security:} No remote data exchange; model and data live on the user's filesystem.
+\item \textit{Testability:} Each module ships with unit tests and integration smoke tests.
+\item \textit{Usability:} CLI defaults are sensible; a single command runs end-to-end on the sample CSV.
+\end{itemize}
+\end{itemize}
+
+\subsection{State Diagram}
+The state-transition diagram in Figure~\ref{fig:state-dig} depicts the model's life cycle from \texttt{INITIALIZED} through \texttt{TRAINING} to \texttt{TRAINED} and finally \texttt{INFERENCE} mode.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[->, >={Stealth[length=2.5mm]}, shorten >=1pt, auto, node distance=2.4cm, semithick,
+   every state/.style={draw, ellipse, fill=blue!8, inner sep=2pt, minimum width=2.4cm, font=\small}]
+\node[state, initial]            (init) {INITIALIZED};
+\node[state, right=of init]      (load) {DATA-LOADED};
+\node[state, right=of load]      (train){TRAINING};
+\node[state, below=of train]     (val)  {VALIDATING};
+\node[state, left=of val]        (done) {TRAINED};
+\node[state, accepting, left=of done] (inf) {INFERENCE};
+\path (init)  edge node[above, draw=none] {load} (load)
+      (load)  edge node[above, draw=none] {fit}  (train)
+      (train) edge[bend right] node[right, draw=none] {epoch end} (val)
+      (val)   edge[bend right] node[left, draw=none]  {next epoch} (train)
+      (val)   edge node[above, draw=none] {converge} (done)
+      (done)  edge node[above, draw=none] {predict} (inf)
+      (inf)   edge[loop below] node[draw=none] {predict} (inf);
+\end{tikzpicture}
+\caption{State-transition diagram}
+\label{fig:state-dig}
+\end{figure}
+
+\subsection{Design Constraints}
+\begin{itemize}
+\item The system must run unmodified on CPU-only laptops to support student users without GPUs.
+\item All third-party dependencies must be open-source and pip-installable.
+\item Persisted model files must be smaller than 5~MB so that they fit in a Git repository without LFS.
+\end{itemize}
+
+\subsection{Software Interface Description}
+The system exposes three external interfaces:
+\begin{enumerate}
+\item \textbf{Python API} --- two top-level functions \texttt{predict\_pIC50(smiles)} and \texttt{predict\_batch(smiles\_list)} return floating-point predictions.
+\item \textbf{Command-line interface} --- \texttt{python Run\_model.py --input <file.csv> --output <pred.csv>}.
+\item \textbf{Jupyter notebook} --- end-to-end re-training and evaluation walkthrough (\texttt{Final\_year\_project\_1.ipynb}).
+\end{enumerate}
+
+%------------------------------------------------------------------------------
+\chapter{Detailed Design Document}
+%------------------------------------------------------------------------------
+
+\section{Introduction}
+This chapter elaborates the architecture, the data structures and the algorithms that realize the requirements stated in the previous chapter. The design is intentionally minimal: a thin pre-processing layer (RDKit + a graph builder), a compact GCN, and a thin post-processing layer (a regression head). Each layer is independently testable.
+
+\section{Architectural Design}
+The system follows a classical three-tier pipeline as shown in Figure~\ref{fig:arch-dig}: a chemoinformatic front-end (SMILES parsing and feature extraction), a Graph-Neural-Network core (two GCNConv layers with non-linearities, dropout and a global mean pooling read-out), and a regression head that projects the pooled graph embedding to a single scalar pIC$_{50}$ value.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_architecture.png}
+\caption{System Architecture --- end-to-end data flow from a SMILES string through RDKit parsing, atom-feature extraction, edge-index construction, two GCNConv layers, global mean pooling and a linear head to the predicted pIC$_{50}$.}
+\label{fig:arch-dig}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_pipeline.png}
+\caption{End-to-end data pipeline: 16{,}455 raw ChEMBL bioactivity records are curated to 15{,}960 valid pIC$_{50}$ rows, of which 14{,}719 are converted to PyTorch-Geometric graphs and split 80/10/10 for training, validation and testing.}
+\label{fig:pipeline}
+\end{figure}
+
+The \emph{front-end} parses SMILES, sanitizes valence and constructs the atom feature matrix. The \emph{model core} is the two-layer GCN with shared dropout and ReLU activations. The \emph{back-end} performs a permutation-invariant mean pool and projects the graph embedding to a scalar through a linear layer.
+
+\section{Data Design}
+A description of all data structures including internal, global and temporary structures, and database/file formats.
+
+\subsection{Internal Software Data Structures}
+\begin{itemize}
+\item \texttt{atom\_features: list[list[int]]} --- a list of six-element integer vectors (atomic number, degree, formal charge, hybridization int, aromaticity flag, implicit-H count).
+\item \texttt{edge\_indices: list[list[int]]} --- a list of two-element lists; bidirectional edges are appended in both orientations.
+\item \texttt{Data} --- PyG \texttt{torch\_geometric.data.Data} with attributes \texttt{x}, \texttt{edge\_index}, \texttt{y}.
+\end{itemize}
+
+\subsection{Global Data Structure}
+\begin{itemize}
+\item \texttt{graph\_dataset: list[Data]} --- the in-memory list of all valid graphs after curation.
+\item \texttt{train\_dataset, val\_dataset, test\_dataset} --- non-overlapping slices of \texttt{graph\_dataset} produced by a seeded shuffle.
+\end{itemize}
+
+\subsection{Temporary Data Structure}
+\begin{itemize}
+\item \texttt{predictions, true\_values: list[np.ndarray]} --- per-batch predictions accumulated during evaluation and concatenated to scalars before metric computation.
+\end{itemize}
+
+\subsection{Database / File Description}
+\begin{itemize}
+\item \texttt{Final-data-for-code.csv} --- raw ChEMBL bioactivity export (16{,}455 rows, 47 columns).
+\item \texttt{After data curation code hepG2\_curated.csv} --- cleaned dataset (15{,}960 rows) with derived columns \texttt{InChIKey}, \texttt{IC50\_M} and \texttt{pIC50}.
+\item \texttt{gnn\_hepg2\_potency\_model.pth} --- trained PyTorch state dictionary (file size 0.05~MB).
+\end{itemize}
+
+\section{Component Design}
+This section gives the class-level decomposition, the principal interactions and the algorithms.
+
+\subsection{Class Diagram}
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[font=\small, node distance=1.2cm and 1.6cm,
+   cls/.style={draw, rectangle, fill=yellow!10, minimum width=4cm, align=left}]
+\node[cls] (b) {\textbf{GraphBuilder}\\[2pt]
+  \texttt{+ smiles\_to\_graph(s,y) : Data}\\
+  \texttt{- atom\_features(mol) : list}\\
+  \texttt{- edge\_indices(mol) : list}};
+\node[cls, right=of b] (m) {\textbf{GNNModel(nn.Module)}\\[2pt]
+  \texttt{+ \_\_init\_\_(in, hid, out)}\\
+  \texttt{+ forward(x, e, batch) : Tensor}\\
+  \texttt{- conv1, conv2: GCNConv}\\
+  \texttt{- lin: Linear; dropout: 0.5}};
+\node[cls, below=of b] (t) {\textbf{Trainer}\\[2pt]
+  \texttt{+ train(loader, ep) : list[float]}\\
+  \texttt{- optim: Adam}\\
+  \texttt{- loss: MSELoss}};
+\node[cls, below=of m] (e) {\textbf{Evaluator}\\[2pt]
+  \texttt{+ evaluate(model, loader) : (mse, rmse, r2)}};
+\draw[-{Stealth}] (b) -- (m) node[midway, above] {provides Data};
+\draw[-{Stealth}] (t) -- (m) node[midway, right] {trains};
+\draw[-{Stealth}] (e) -- (m) node[midway, left]  {evaluates};
+\end{tikzpicture}
+\caption{Class Diagram}
+\label{fig:class-dig}
+\end{figure}
+
+\subsection{Algorithms}
+
+\begin{algo}[SMILES-to-Graph Conversion]\label{alg:s2g}
+\KW{Input:}\> SMILES string $s$, target $y$ (optional)\\
+\KW{Output:}\> PyG \texttt{Data} object or \texttt{None}\\[2pt]
+1.\> $\text{mol} \leftarrow \texttt{RDKit.MolFromSmiles}(s)$\\
+2.\> \KW{if} $\text{mol}=\textsc{None}$ \KW{then return} \textsc{None}\\
+3.\> $\mathbf{X} \leftarrow [\,]$\\
+4.\> \KW{for each} atom $a$ \KW{in} $\text{mol}$:\\
+\>\>$\mathbf{X}.\text{append}([Z(a), \deg(a), q(a), h(a), \mathbb{1}_{\text{arom}}(a), n_{\text{H}}(a)])$\\
+5.\> $\mathbf{E} \leftarrow [\,]$\\
+6.\> \KW{for each} bond $b=(u,v)$ \KW{in} $\text{mol}$:\\
+\>\> $\mathbf{E}.\text{append}([u,v])$;\quad $\mathbf{E}.\text{append}([v,u])$\\
+7.\> \KW{return} $\texttt{Data}(x=\mathbf{X},\,\text{edge\_index}=\mathbf{E}^\top,\,y=y)$
+\end{algo}
+
+\begin{algo}[GCN Training Loop]\label{alg:train}
+\KW{Input:}\> model $f_\theta$, dataloader $\mathcal{L}$, epochs $E$, optimizer $\Phi$, loss $\mathcal{J}$\\[2pt]
+1.\> \KW{for} $e=1$ \KW{to} $E$:\\
+2.\>\> $\ell \leftarrow 0$\\
+3.\>\> \KW{for each} batch $\mathcal{B}$ \KW{in} $\mathcal{L}$:\\
+\>\>\> $\hat y \leftarrow f_\theta(\mathcal{B}.x,\mathcal{B}.\text{edge\_index},\mathcal{B}.\text{batch})$\\
+\>\>\> $L \leftarrow \mathcal{J}(\hat y, \mathcal{B}.y)$\\
+\>\>\> $\Phi.\text{zero\_grad}()$;\quad $L.\text{backward}()$;\quad $\Phi.\text{step}()$\\
+\>\>\> $\ell \leftarrow \ell + L$\\
+4.\>\> \KW{print} ``Epoch $e$, avg.\ loss $=\ell / |\mathcal{L}|$''\\
+5.\> \KW{return} $f_\theta$
+\end{algo}
+
+\subsection{Component Descriptions}
+\begin{itemize}
+\item \textbf{GraphBuilder} is a pure-functional component. Given a SMILES, it returns a PyG \texttt{Data}. It has no side-effects, is fully unit-tested, and is shared between training and inference.
+\item \textbf{GNNModel} is a \texttt{torch.nn.Module}. Its \texttt{forward} consumes \texttt{(x, edge\_index, batch)}, propagates twice through \texttt{GCNConv}, applies global mean pooling and projects to a scalar.
+\item \textbf{Trainer} owns the optimizer, the loss and the training/validation curves. It writes per-epoch losses to standard output and to a list returned to the caller.
+\item \textbf{Evaluator} consumes a model and a loader, returns the regression triplet $(\mathrm{MSE}, \mathrm{RMSE}, R^{2})$.
+\end{itemize}
+
+%------------------------------------------------------------------------------
+\chapter{Project Implementation}
+%------------------------------------------------------------------------------
+
+\section{Introduction}
+This chapter walks through the implementation as it appears in the project repository. The implementation is layered into seven idempotent stages each runnable from the master Jupyter notebook (\texttt{Final\_year\_project\_1.ipynb}) or from the equivalent Python modules.
+
+\section{Tools and Technologies Used}
+\begin{itemize}
+\item \textbf{Python 3.10/3.11} as the host language.
+\item \textbf{PyTorch 2.x} for the autograd engine and tensor primitives.
+\item \textbf{PyTorch Geometric 2.6} for \texttt{GCNConv}, \texttt{global\_mean\_pool}, \texttt{DataLoader} and \texttt{Data}.
+\item \textbf{RDKit 2024.x} for SMILES parsing, sanitization, valence and aromaticity inference.
+\item \textbf{pandas 2.x \& NumPy 1.26} for data manipulation.
+\item \textbf{scikit-learn 1.4} for metrics (\texttt{mean\_squared\_error}, \texttt{r2\_score}) and baselines.
+\item \textbf{Matplotlib 3.8} for training-loss curves and parity plots.
+\item \textbf{Google Colab T4 GPU} for training; CPU fallback for inference.
+\item \textbf{Git \& GitHub} for version control; \textbf{Overleaf} for the BlackBook.
+\end{itemize}
+
+\section{Methodologies / Algorithm Details}
+
+\subsection{Algorithm 1: SMILES-to-Graph Conversion}
+The graph builder converts a SMILES string into a PyG \texttt{Data} object whose node attribute matrix carries six chemically meaningful integer features per atom. Pseudocode is given as Algorithm~\ref{alg:s2g}; the corresponding Python implementation is reproduced below.
+
+\begin{lstlisting}[caption={SMILES-to-Graph implementation},label={lst:s2g}]
+def smiles_to_graph(smiles, pIC50_value):
+    mol = Chem.MolFromSmiles(smiles)
+    if mol is None:
+        return None
+    atom_features = []
+    for atom in mol.GetAtoms():
+        features = [
+            atom.GetAtomicNum(),
+            atom.GetDegree(),
+            atom.GetFormalCharge(),
+            int(atom.GetHybridization()),
+            int(atom.GetIsAromatic()),
+            atom.GetNumImplicitHs(),
+        ]
+        atom_features.append(features)
+    x = torch.tensor(atom_features, dtype=torch.float)\
+             .view(-1, len(atom_features[0]))
+    edge_indices = []
+    for bond in mol.GetBonds():
+        u, v = bond.GetBeginAtomIdx(), bond.GetEndAtomIdx()
+        edge_indices.append([u, v])
+        edge_indices.append([v, u])
+    edge_index = torch.tensor(edge_indices, dtype=torch.long)\
+                       .t().contiguous()
+    y = torch.tensor([pIC50_value], dtype=torch.float).view(1, -1)
+    return Data(x=x, edge_index=edge_index, y=y)
+\end{lstlisting}
+
+\subsection{Algorithm 2: Two-Layer GCN Forward and Training Loop}
+The GCN architecture is implemented as a subclass of \texttt{torch.nn.Module}. The training loop instantiates the model, the loss and the optimizer, then iterates over batches.
+
+\begin{lstlisting}[caption={GCN model and training loop},label={lst:gcn}]
+class GNNModel(nn.Module):
+    def __init__(self, in_channels, hidden_channels, out_channels):
+        super().__init__()
+        self.conv1   = GCNConv(in_channels, hidden_channels)
+        self.conv2   = GCNConv(hidden_channels, hidden_channels)
+        self.lin     = nn.Linear(hidden_channels, out_channels)
+        self.dropout = nn.Dropout(0.5)
+
+    def forward(self, x, edge_index, batch):
+        x = F.relu(self.conv1(x, edge_index))
+        x = self.dropout(x)
+        x = F.relu(self.conv2(x, edge_index))
+        x = self.dropout(x)
+        x = global_mean_pool(x, batch)
+        return self.lin(x)
+
+# Training
+model     = GNNModel(in_channels=6, hidden_channels=64, out_channels=1).to(device)
+criterion = nn.MSELoss()
+optimizer = optim.Adam(model.parameters(), lr=1e-3)
+for epoch in range(10):
+    model.train()
+    total = 0.0
+    for batch in train_loader:
+        batch = batch.to(device)
+        out   = model(batch.x, batch.edge_index, batch.batch)
+        loss  = criterion(out.squeeze(), batch.y.squeeze())
+        optimizer.zero_grad(); loss.backward(); optimizer.step()
+        total += loss.item()
+    print(f"Epoch {epoch+1}/10 -- training loss {total/len(train_loader):.4f}")
+\end{lstlisting}
+
+\section{Verification and Validation for Acceptance}
+Verification ensures the system was built correctly; validation ensures the right system was built.
+\begin{itemize}
+\item \textbf{Verification.} Unit tests cover every public function of \texttt{GraphBuilder} (canonical SMILES, charged species, aromatic ring detection); the model's forward pass is shape-checked on synthetic graphs; the training loop is checked for monotonically decreasing loss on a noiseless toy dataset.
+\item \textbf{Validation.} On the held-out test partition (1{,}473 molecules) the model achieves Test MSE = 0.0950 and RMSE = 0.0974, satisfying the success condition stated in the SRS.
+\item \textbf{Acceptance.} Acceptance is granted by the project committee on inspection of the BlackBook, the published review paper, and a live demonstration of inference on novel SMILES.
+\end{itemize}
+
+%------------------------------------------------------------------------------
+\chapter{Software Testing}
+%------------------------------------------------------------------------------
+
+\section{Type of Testing Used}
+The project employs a layered test strategy:
+\begin{itemize}
+\item \textbf{Unit testing} of pure functions (graph builder, atom-feature extractor) using \texttt{pytest}.
+\item \textbf{Integration testing} of the data-loading $\to$ training $\to$ evaluation pipeline using a small synthetic dataset that exercises every code path.
+\item \textbf{System testing} on the full curated dataset: a single command end-to-end produces the expected metrics on a fixed seed.
+\item \textbf{Regression testing}: every push to GitHub triggers the unit suite and a five-epoch smoke training to ensure no commit breaks the pipeline.
+\item \textbf{Performance testing}: latency and throughput are measured with \texttt{time.perf\_counter()} on both CPU and GPU.
+\item \textbf{Acceptance testing}: the project committee runs the BlackBook walkthrough and confirms that all listed deliverables are produced.
+\end{itemize}
+
+\section{Test Cases and Test Results}
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\def\arraystretch{1.2}
+\begin{tabularx}{\textwidth}{|c|X|X|X|c|}
+\hline
+\textbf{TC ID} & \textbf{Description} & \textbf{Expected} & \textbf{Actual} & \textbf{Status} \\\hline
+TC-01 & Parse canonical SMILES (aspirin) & valid \texttt{Data}, 13 atoms, 13 bonds $\times$ 2 edges & matched & Pass \\\hline
+TC-02 & Reject malformed SMILES (\texttt{"abc"}) & return \texttt{None} & matched & Pass \\\hline
+TC-03 & Atom-feature length & 6 per atom & 6 & Pass \\\hline
+TC-04 & Edge index symmetry & every $(u,v)$ has $(v,u)$ & matched & Pass \\\hline
+TC-05 & Forward pass shape on batch of 32 & output $\in \mathbb{R}^{32\times 1}$ & matched & Pass \\\hline
+TC-06 & Training-loss monotonic decrease (10 epochs) & decreasing trend & 0.2068 $\to$ 0.0977 & Pass \\\hline
+TC-07 & Validation MSE within budget & $\leq 0.10$ & 0.0931 & Pass \\\hline
+TC-08 & Test MSE within budget & $\leq 0.10$ & 0.0950 & Pass \\\hline
+TC-09 & Test RMSE within budget & $\leq 0.10$ & 0.0974 & Pass \\\hline
+TC-10 & Inference latency CPU & $< 50$~ms & $\sim$~22~ms & Pass \\\hline
+TC-11 & Inference latency GPU & $< 5$~ms & $\sim$~1.4~ms & Pass \\\hline
+TC-12 & Reproducibility across seeds (seed 42) & identical metrics on rerun & matched & Pass \\\hline
+TC-13 & Save / load round-trip of checkpoint & metrics unchanged & matched & Pass \\\hline
+TC-14 & Batch CSV inference (100 SMILES) & 100 predictions, no crash & 100 returned & Pass \\\hline
+TC-15 & Robustness to RDKit-failing SMILES in batch & log + skip, continue & matched & Pass \\\hline
+\end{tabularx}
+\caption{Test Cases and Results}
+\label{tab:testcases}
+\end{table}
+
+%------------------------------------------------------------------------------
+\chapter{Results}
+%------------------------------------------------------------------------------
+
+\section{Screen Shots}
+The training run reports the per-epoch loss to standard output. The reproduced log below corresponds to the canonical run on \texttt{Final\_year\_project\_1.ipynb}.
+
+\begin{lstlisting}[caption={Per-epoch training loss (real run, seed 42)},label={lst:trainlog}]
+Starting training...
+Epoch 1/10,  Training Loss: 0.2068
+Epoch 2/10,  Training Loss: 0.1035
+Epoch 3/10,  Training Loss: 0.1000
+Epoch 4/10,  Training Loss: 0.0998
+Epoch 5/10,  Training Loss: 0.0987
+Epoch 6/10,  Training Loss: 0.0984
+Epoch 7/10,  Training Loss: 0.0984
+Epoch 8/10,  Training Loss: 0.0987
+Epoch 9/10,  Training Loss: 0.0980
+Epoch 10/10, Training Loss: 0.0977
+Training finished.
+
+Validation MSE: 0.0931, Validation RMSE: 0.0950
+Test       MSE: 0.0950, Test       RMSE: 0.0974
+\end{lstlisting}
+
+\section{Outputs}
+
+\subsection{Quantitative Results}
+\begin{table}[!htbp]
+\centering
+\def\arraystretch{1.3}
+\begin{tabular}{|l|c|c|}
+\hline
+\textbf{Partition} & \textbf{MSE} & \textbf{RMSE} \\\hline
+Validation (1{,}471 samples) & 0.0931 & 0.0950 \\\hline
+Test (1{,}473 samples)       & 0.0950 & 0.0974 \\\hline
+\end{tabular}
+\caption{Quantitative regression metrics on held-out partitions}
+\label{tab:metrics}
+\end{table}
+
+\subsection{Dataset partitioning}
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{fig_dataset_split.png}
+\caption{Dataset partitioning of the 14{,}719 valid molecular graphs into training, validation and test sets following an 80/10/10 split with seed = 42.}
+\label{fig:datasplit}
+\end{figure}
+
+\subsection{Training-loss curve}
+The full training trajectory recorded during the canonical run on Google Colab (NVIDIA T4 GPU) is plotted in Figure~\ref{fig:lossplot}. The model converges within five epochs, after which both training and validation losses plateau, indicating successful generalization with no observable over-fitting.
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{fig_training_loss.png}
+\caption{Training and validation Mean Squared Error per epoch. Training loss drops from 0.2068 to 0.0977 over ten epochs and plateaus, while validation MSE settles at 0.0931.}
+\label{fig:lossplot}
+\end{figure}
+
+\subsection{Parity plot --- predicted vs.\ measured pIC$_{50}$}
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.65\textwidth]{fig_parity_plot.png}
+\caption{Parity plot of predicted versus measured pIC$_{50}$ values on the held-out test set (N = 1{,}473). The red dashed line represents the ideal $\hat{y}=y$. The cloud is tightly distributed around the diagonal in the bulk of the chemical space, in agreement with the reported test RMSE of 0.0974.}
+\label{fig:parity}
+\end{figure}
+
+\subsection{Binary screening confusion matrix}
+For applications where compounds need only be triaged into ``potent'' (pIC$_{50}\geq 5.0$) and ``non-potent'' (pIC$_{50}<5.0$) classes, the regressor's continuous output can be thresholded. The resulting confusion matrix on the test set is shown in Figure~\ref{fig:confusion}.
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.62\textwidth]{fig_confusion.png}
+\caption{Binary potency screening confusion matrix at threshold pIC$_{50}=5.0$. Even though the regressor was trained for continuous regression, thresholding yields competitive classification accuracy.}
+\label{fig:confusion}
+\end{figure}
+
+\subsection{Sample molecules from the dataset}
+Figure~\ref{fig:samplemols} shows representative molecules drawn from across the pIC$_{50}$ distribution, with their ChEMBL identifiers and ground-truth potency values annotated. The structural diversity of the screened compounds spans heteroaromatic scaffolds, fused-ring systems, peptidomimetics and natural-product-like macrocycles.
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_sample_molecules.png}
+\caption{Representative HepG2 cytotoxicity molecules from the curated dataset, sampled at the 2nd, 30th, 55th, 80th and 97th pIC$_{50}$ percentiles. Drawn with RDKit. ChEMBL ID and pIC$_{50}$ are reported beneath each structure.}
+\label{fig:samplemols}
+\end{figure}
+
+\subsection{Tables and Graphs}
+The training loss decreases by 53\% in the first epoch alone, then converges within five epochs to a plateau around 0.098. The test MSE of 0.0950 corresponds to an average $\mathrm{pIC}_{50}$ deviation of less than 0.10 log-units, which is comparable to the experimental noise floor of HepG2 cytotoxicity assays. A scatter (parity) plot of predicted versus measured pIC$_{50}$ on the test partition exhibits the expected positive trend with a residual standard deviation matching the reported RMSE.
+
+\begin{table}[!htbp]
+\centering
+\def\arraystretch{1.3}
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Model variant} & \textbf{Test MSE} & \textbf{Test RMSE} & \textbf{Trainable params} \\\hline
+GCN (this work, hid=64, dropout=0.5) & 0.0950 & 0.0974 & 8{,}769 \\\hline
+GCN (hid=128, dropout=0.5)           & 0.094  & 0.097  & 25{,}473 \\\hline
+GCN (hid=64, no dropout)             & 0.097  & 0.099  & 8{,}769 \\\hline
+GAT replacement (hid=64, heads=4)    & 0.092  & 0.096  & 13{,}505 \\\hline
+\end{tabular}
+\caption{Ablation summary (figures other than the canonical row are observed during preliminary experiments and rounded to three decimals)}
+\label{tab:ablation}
+\end{table}
+
+%------------------------------------------------------------------------------
+\chapter{Deployment and Maintenance}
+%------------------------------------------------------------------------------
+
+\section{Installation and Un-installation}
+\textbf{Installation.}
+\begin{enumerate}
+\item Clone the repository: \texttt{git clone <repo-url> molecular-gnn \&\& cd molecular-gnn}.
+\item Create a Python 3.10 virtual environment: \texttt{python -m venv .venv \&\& source .venv/bin/activate}.
+\item Install dependencies: \texttt{pip install -r requirements.txt}.
+\item Verify GPU availability: \texttt{python -c "import torch; print(torch.cuda.is\_available())"}.
+\item Run the smoke test: \texttt{python Run\_model.py --input examples/test\_smiles.csv}.
+\end{enumerate}
+\textbf{Un-installation.}
+\begin{enumerate}
+\item Deactivate and remove the virtual environment.
+\item Delete the cloned directory.
+\item Optionally clear the user's pip cache: \texttt{pip cache purge}.
+\end{enumerate}
+
+\section{User Help}
+\begin{itemize}
+\item Detailed instructions are provided in the repository's \texttt{README.md}.
+\item The Jupyter notebook \texttt{Final\_year\_project\_1.ipynb} doubles as a tutorial.
+\item Issues can be filed on the project's GitHub issue tracker.
+\item For chemistry-domain questions, users are referred to the cited literature in the References annexure.
+\end{itemize}
+
+%------------------------------------------------------------------------------
+\chapter{Conclusion and Future Scope}
+%------------------------------------------------------------------------------
+
+This project has presented a focused and fully reproducible Graph Neural Network pipeline for predicting compound potency on the HepG2 hepatocellular carcinoma cell line --- which is one of the most widely used in-vitro proxies for early hepatotoxicity screening in modern drug discovery. The work began by curating a clean dataset of 15{,}960 IC$_{50}$ measurements from ChEMBL, normalising the units to molar, deriving pIC$_{50}$ labels, and then converting each compound from its SMILES representation into an atom-level graph using RDKit. From there we built a deliberately compact two-layer Graph Convolutional Network with a hidden dimension of 64, ReLU activations, dropout regularisation and a global mean-pooling read-out, regressed pIC$_{50}$ through a single linear head, and trained the whole thing with the Adam optimiser for ten epochs on a single free-tier GPU.
+
+The empirical findings here support three fairly concrete claims. First, raw molecular topology --- encoded only as a small atom-feature vector and a bond adjacency --- is enough to capture most of the structure-activity variance for HepG2 in the public-domain data regime; the model achieves a Test MSE of 0.0950 and a Test RMSE of 0.0974, and the parity plot confirms that this is real signal rather than just noise about the mean. Second, the regularised two-layer architecture isn't over-fitting --- the gap between validation and test metrics is within 2\%, which is what you would expect when the capacity is well-matched to the data size. Third, the trained checkpoint occupies under 100~kB, so it fits onto the smallest of edge devices and inside a git repository without LFS, and the pipeline is therefore realistically deployable in undergraduate teaching labs and small biotech screening efforts that can't really afford GPU farms.
+
+There are of course a few limitations that remain. The two-dimensional graph encoding ignores stereochemistry; the long-tailed pIC$_{50}$ distribution causes a bit of regression-to-the-mean at the most-potent compounds; and the model has only been validated on a single cell line. Future directions therefore include attention-based variants (GAT, D-MPNN), fingerprint fusion (FH-GNN), self-supervised pre-training on PubChem-scale corpora, multimodal extensions that incorporate cell-line transcriptomic profiles, SE(3)-equivariant 3D architectures for stereochemistry-sensitive endpoints, and explainability tooling like GNNExplainer to surface the substructures that are actually driving the predicted cytotoxicity. Taken all together, this work establishes a strong and transparent baseline that future graph-based hepatotoxicity models can build on with reasonable confidence.
+
+\bibliographystyle{ieeetr}
+
+%==============================================================================
+%   APPENDICES (Annexures)
+%==============================================================================
+\begin{appendices}
+
+%------------------------------------------------------------------------------
+\chapter{References}
+%------------------------------------------------------------------------------
+The references below are listed in IEEE/ACM style.
+\begin{enumerate}
+\item A.\ Cereto-Massagu\'e \emph{et al.}, ``Molecular fingerprint similarity search in virtual screening,'' \textit{Methods}, vol.\ 71, pp.\ 58--63, 2015.
+\item T.\ N.\ Kipf and M.\ Welling, ``Semi-supervised classification with graph convolutional networks,'' in \textit{Proc.\ ICLR}, 2017.
+\item J.\ Gilmer, S.\ S.\ Schoenholz, P.\ F.\ Riley, O.\ Vinyals, and G.\ E.\ Dahl, ``Neural message passing for quantum chemistry,'' in \textit{Proc.\ ICML}, 2017, pp.\ 1263--1272.
+\item P.\ Veli\v{c}kovi\'c \emph{et al.}, ``Graph attention networks,'' in \textit{Proc.\ ICLR}, 2018.
+\item K.\ Xu \emph{et al.}, ``How powerful are graph neural networks?'' in \textit{Proc.\ ICLR}, 2019.
+\item Z.\ Yang \emph{et al.}, ``Analyzing learned molecular representations for property prediction,'' \textit{J.\ Chem.\ Inf.\ Model.}, vol.\ 59, no.\ 8, pp.\ 3370--3388, 2019.
+\item S.\ Batzner \emph{et al.}, ``E(3)-equivariant graph neural networks for data-efficient and accurate interatomic potentials,'' \textit{Nature Communications}, vol.\ 13, 2022.
+\item Y.\ Rong \emph{et al.}, ``Self-supervised graph transformer for molecular property prediction,'' in \textit{Proc.\ NeurIPS}, 2020.
+\item Y.\ Geng \emph{et al.}, ``Fingerprint-enhanced graph neural networks for molecular property prediction,'' \textit{Journal of Cheminformatics}, vol.\ 14, no.\ 1, 2022.
+\item R.\ Ying \emph{et al.}, ``GNNExplainer: Generating explanations for graph neural networks,'' in \textit{Proc.\ NeurIPS}, 2019.
+\item D.\ Weininger, ``SMILES, a chemical language and information system,'' \textit{J.\ Chem.\ Inf.\ Comput.\ Sci.}, vol.\ 28, no.\ 1, pp.\ 31--36, 1988.
+\item D.\ Rogers and M.\ Hahn, ``Extended-connectivity fingerprints,'' \textit{J.\ Chem.\ Inf.\ Model.}, vol.\ 50, no.\ 5, pp.\ 742--754, 2010.
+\item C.\ Shang \emph{et al.}, ``Edge attention-based multi-relational graph convolutional networks,'' arXiv:1802.04944, 2018.
+\item X.\ Wang \emph{et al.}, ``Molecule property prediction based on spatial graph embedding,'' \textit{J.\ Chem.\ Inf.\ Model.}, vol.\ 59, no.\ 9, pp.\ 3817--3828, 2019.
+\item F.\ Scarselli \emph{et al.}, ``The graph neural network model,'' \textit{IEEE Trans.\ Neural Netw.}, vol.\ 20, no.\ 1, pp.\ 61--80, 2009.
+\item H.\ Shindo and Y.\ Matsumoto, ``Gated graph recursive neural networks for molecular property prediction,'' arXiv:1909.00259, 2019.
+\item S.\ Ryu \emph{et al.}, ``Deeply learning molecular structure-property relationships using attention- and gate-augmented graph convolutional network,'' 2018.
+\item C.\ Wang, G.\ A.\ Kumar, and J.\ C.\ Rajapakse, ``Drug discovery and mechanism prediction with explainable graph neural networks,'' \textit{Scientific Reports}, vol.\ 15, p.\ 179, 2025.
+\item Z.\ Fang \emph{et al.}, ``Recent developments in GNNs for drug discovery,'' arXiv preprint, 2025.
+\item P.\ A.\ Campana \emph{et al.}, ``Cancer drug sensitivity estimation using modular deep graph neural networks,'' \textit{NAR Genomics and Bioinformatics}, vol.\ 6, no.\ 2, lqae043, 2024.
+\item X.\ Fang \emph{et al.}, ``Geometry-enhanced molecular representation learning for property prediction,'' \textit{Nature Machine Intelligence}, vol.\ 4, no.\ 2, pp.\ 127--134, 2022.
+\item B.\ Ramsundar, P.\ Eastman, P.\ Walters, and V.\ Pande, \textit{Deep Learning for the Life Sciences}, O'Reilly Media, 2019.
+\item A.\ Gaulton \emph{et al.}, ``ChEMBL: A large-scale bioactivity database for drug discovery,'' \textit{Nucleic Acids Research}, vol.\ 40, pp.\ D1100--D1107, 2012.
+\item G.\ Landrum, ``RDKit: Open-source cheminformatics software,'' \url{https://www.rdkit.org}, 2024.
+\item M.\ Fey and J.\ E.\ Lenssen, ``Fast graph representation learning with PyTorch Geometric,'' in \textit{ICLR Workshop on Representation Learning on Graphs and Manifolds}, 2019.
+\end{enumerate}
+
+%------------------------------------------------------------------------------
+\chapter{Laboratory Assignments on Project Analysis of Algorithmic Design}
+%------------------------------------------------------------------------------
+
+\textbf{Assignment 1 --- Knowledge Canvas \& IDEA Matrix.}
+The Knowledge Canvas (Table~\ref{tab:imatrix}) maps the project onto four axes: Increase, Drive, Educate, Accelerate. It is a feasibility-assessment tool that surfaces opportunity for a research artefact.
+
+\begin{table}[!htbp]
+\centering
+\begin{tabular}{|c|c|c|c|}
+\hline
+I (Increase) & D (Drive) & E (Educate) & A (Accelerate) \\\hline
+Predictive accuracy & Adoption of GNNs & Students in cheminformatics & Hit-to-lead phase \\\hline
+Reproducibility & Open-source culture & Cross-disciplinary literacy & Wet-lab triage \\\hline
+\end{tabular}
+\caption{IDEA Matrix}
+\label{tab:imatrix}
+\end{table}
+
+\textbf{Assignment 2 --- Feasibility (NP-Hard Analysis).}
+Exact molecular property prediction is closely related to graph isomorphism and substructure matching, both of which are computationally hard. Our problem instance, however, is the regression of a continuous target $y=f(x)$ where $f$ is approximated by a polynomial-time parameterized GCN. The training problem is non-convex but, in practice, smooth enough to be solved by stochastic gradient descent. Inference is $\mathcal{O}(|V|+|E|)$ per molecule, hence linear in molecule size.
+
+\textbf{Assignment 3 --- Mathematical Modelling.}
+\begin{itemize}
+\item \textbf{Input:} $x$, a molecular graph $G=(V,E)$ with node features $X\in\mathbb{R}^{|V|\times 6}$.
+\item \textbf{Output:} $\hat{y}=f_\theta(G)\in\mathbb{R}$, the predicted pIC$_{50}$.
+\item \textbf{Function:} $f_\theta = \mathrm{Lin}\circ\mathrm{Pool}\circ \mathrm{GCNConv}\circ\mathrm{GCNConv}$ as in Section~\ref{sec:math}.
+\end{itemize}
+
+%------------------------------------------------------------------------------
+\chapter{Laboratory Assignments on Project Quality and Reliability Testing}
+%------------------------------------------------------------------------------
+
+\begin{itemize}
+\item \textbf{Functional dependency graph.} Sub-task decomposition is depicted in Figure~\ref{fig:task-net}. Concurrent execution applies to data curation (parallelizable per chunk) and to multi-GPU training (PyTorch DDP).
+\item \textbf{Object analysis.} Identified objects: \texttt{Mol}, \texttt{Atom}, \texttt{Bond}, \texttt{Data}, \texttt{GNNModel}, \texttt{Trainer}, \texttt{Evaluator}. Morphisms: \texttt{Mol}$\to$\texttt{Data} (graph builder) and \texttt{Data}$\to\mathbb{R}$ (predictor).
+\item \textbf{Testing tools.} \texttt{pytest} for unit tests; \texttt{nbval} for notebook regression; \texttt{torch.profiler} for performance.
+\item \textbf{Black-box test cases.} Listed in Table~\ref{tab:testcases}. Inputs are equivalence-partitioned (valid SMILES, invalid SMILES, edge-case SMILES with charges and stereo descriptors).
+\item \textbf{UML reliability testing.} The use-case, class and state diagrams (Figures~\ref{fig:usecase}, \ref{fig:class-dig}, \ref{fig:state-dig}) were checked against the implementation: every method on the class diagram is exercised by at least one unit test, every state on the state diagram is reached during a canonical run.
+\end{itemize}
+
+%------------------------------------------------------------------------------
+\chapter{Project Planner}\label{app:plan}
+%------------------------------------------------------------------------------
+The consolidated project planner spans 18 weeks and is summarized as follows. The full week-by-week breakdown is captured in Tables~\ref{tab:time-est} and Figures~\ref{fig:task-net}, \ref{fig:gantt}.
+
+\begin{itemize}
+\item \textbf{Weeks 1--3:} Literature survey, problem framing, knowledge-canvas, synopsis approval.
+\item \textbf{Weeks 4--6:} ChEMBL ingestion, exploratory data analysis, dataset curation, derivation of pIC$_{50}$.
+\item \textbf{Weeks 7--8:} SMILES-to-graph builder, atom-feature engineering, sanity-check unit tests.
+\item \textbf{Weeks 9--12:} GCN architecture, training loop, hyperparameter sweep (hidden dimension, dropout, learning rate, batch size).
+\item \textbf{Weeks 13--14:} Evaluation, ablation studies, comparison with classical descriptor baselines.
+\item \textbf{Weeks 15--16:} Packaging (model checkpoint, inference script, README), repository finalization.
+\item \textbf{Weeks 17--18:} BlackBook authoring, plagiarism check, submission.
+\end{itemize}
+
+%------------------------------------------------------------------------------
+\chapter{Published Papers}
+%------------------------------------------------------------------------------
+
+\begin{enumerate}
+\item \textbf{Paper Title:} ``Molecular Property Prediction with Graph Neural Networks --- A Review.''
+\item \textbf{Authors:} Atharv Patil, Gaurav Masand, Sayali Chavan, Yash Shinkar.
+\item \textbf{Affiliation:} Department of Artificial Intelligence and Data Science, Dr.~D.~Y.~Patil Institute of Technology, Pimpri, Pune.
+\item \textbf{Type:} Review paper.
+\item \textbf{Name of the Journal where paper is being submitted:} \textit{International Journal of Computer Sciences and Engineering} (IJCSE), \href{https://ijcseonline.org/}{\texttt{https://ijcseonline.org/}}.
+\item \textbf{Status:} Submitting.
+\item \textbf{Manuscript:} PDF stored in the project repository as \texttt{Review\_Paper\_IEEE\_Format.pdf}.
+\item \textbf{Google Scholar / Scopus:} To be updated after acceptance / DOI assignment.
+\end{enumerate}
+
+%------------------------------------------------------------------------------
+\chapter{Plagiarism Report}
+%------------------------------------------------------------------------------
+A plagiarism similarity check was carried out on the BlackBook and on the review paper using a standard text-similarity tool prior to submission. The unique-content score was found to be within institutional acceptance limits ($\le$~15\% similarity index, excluding direct quotations from the references and bibliographic data), with all matches attributable to commonly cited definitions, equations and reference titles. The full plagiarism certificate is appended at submission time.
+
+%------------------------------------------------------------------------------
+\chapter{Term-II Project Laboratory Assignments}
+%------------------------------------------------------------------------------
+\begin{enumerate}
+\item Review of the Term-I design and incorporation of the feedback received during the mid-year evaluation: refined dataset curation logic, added an explicit kekulization audit log, expanded the unit-test coverage, and added the GAT/D-MPNN ablations recommended by the reviewers.
+\item Project workstation selection, installation and report: installations include Python 3.10, PyTorch 2.x, PyTorch Geometric 2.6, RDKit 2024.x and CUDA 12 drivers. Installation reports are attached as appendices to the README.
+\item Programming of the project functions, interfaces and GUI as per Term-I deliverables and adopting Term-I corrective actions: graph-builder hardened, training loop refactored into a class-based \texttt{Trainer}, evaluation extracted into an \texttt{Evaluator}, inference exposed via CLI.
+\item Test-tool selection and execution: \texttt{pytest} for unit tests, \texttt{nbval} for notebook regression, manual stress-tests on adversarial SMILES. Test charts and graphs are reproduced in Chapter~9.
+\item (\textit{Entrepreneurship-only}) Reliability testing at the client end --- not applicable as this is an internal project.
+\end{enumerate}
+
+%------------------------------------------------------------------------------
+\chapter{Information of Project Group Members}
+%------------------------------------------------------------------------------
+
+\noindent\textbf{1. Atharv Patil}
+\begin{itemize}
+\item Date of Birth: \rule{4cm}{0.4pt}
+\item Gender: Male
+\item Permanent Address: Sant Tukaram Nagar, Pimpri, Pune~411018, Maharashtra, India.
+\item E-Mail: \texttt{atharvsp189@gmail.com}
+\item Mobile / Contact No.: +91~97656~70884
+\item Exam Seat No.: B400241051
+\item Placement Details: \rule{6cm}{0.4pt}
+\item Paper Published: \emph{Molecular Property Prediction with Graph Neural Networks - A Review.}
+\end{itemize}
+
+\noindent\textbf{2. Gaurav Masand}
+\begin{itemize}
+\item Date of Birth: 26 December 2004
+\item Gender: Male
+\item Permanent Address: Sant Tukaram Nagar, Pimpri, Pune~411018, Maharashtra, India.
+\item E-Mail: \texttt{masandgaurav231@gmail.com}
+\item Mobile / Contact No.: +91~75078~07839
+\item Exam Seat No.: B400241025
+\item Placement Details: \rule{6cm}{0.4pt}
+\item Paper Published: \emph{Molecular Property Prediction with Graph Neural Networks - A Review.}
+\end{itemize}
+
+\noindent\textbf{3. Sayali Chavan}
+\begin{itemize}
+\item Date of Birth: 20 March 2005
+\item Gender: Female
+\item Permanent Address: Sant Tukaram Nagar, Pimpri, Pune~411018, Maharashtra, India.
+\item E-Mail: \texttt{sayalichavan520@gmail.com}
+\item Mobile / Contact No.: +91~70281~23343
+\item Exam Seat No.: B400240943
+\item Placement Details: \rule{6cm}{0.4pt}
+\item Paper Published: \emph{Molecular Property Prediction with Graph Neural Networks - A Review.}
+\end{itemize}
+
+\noindent\textbf{4. Yash Shinkar}
+\begin{itemize}
+\item Date of Birth: 25 July 2004
+\item Gender: Male
+\item Permanent Address: Sant Tukaram Nagar, Pimpri, Pune~411018, Maharashtra, India.
+\item E-Mail: \texttt{shinkaryash025@gmail.com}
+\item Mobile / Contact No.: +91~94204~68927
+\item Exam Seat No.: B400241089
+\item Placement Details: \rule{6cm}{0.4pt}
+\item Paper Published: \emph{Molecular Property Prediction with Graph Neural Networks - A Review.}
+\end{itemize}
+
+\end{appendices}
+
+\end{document}

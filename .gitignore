@@ -1,0 +1,33 @@
+# LaTeX intermediate / build artefacts
+*.aux
+*.log
+*.toc
+*.lof
+*.lot
+*.out
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+*.bbl
+*.blg
+*.idx
+*.ind
+*.ilg
+*.nav
+*.snm
+*.vrb
+*.run.xml
+*-blx.bib
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+*~
+*.swp
+*.swo
+
+# Python (in case any helper scripts are added)
+__pycache__/
+*.pyc
+.venv/
+.env
